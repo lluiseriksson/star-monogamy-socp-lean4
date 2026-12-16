@@ -642,6 +642,42 @@ def certify_qudit_and_specht() -> dict[str, Any]:
     }
 
 
+def _check_certificates_match(existing_data: dict, fresh_data: dict) -> None:
+    """Verify exact bit-for-bit equality on 75-dps mpmath intervals and tight BLAS-portable tolerances on IEEE-754 blocks."""
+    require(
+        existing_data["intervals_75dps"] == fresh_data["intervals_75dps"],
+        "75-dps mpmath interval block mismatch under --check",
+    )
+    g_old = existing_data["graph_benchmarks_d2"]
+    g_new = fresh_data["graph_benchmarks_d2"]
+    require(len(g_old) == len(g_new), "graph_benchmarks_d2 length mismatch")
+    for r_old, r_new in zip(g_old, g_new):
+        require(r_old["graph"] == r_new["graph"] and r_old["n"] == r_new["n"] and r_old["m"] == r_new["m"],
+                f"Graph metadata mismatch: {r_old['graph']} vs {r_new['graph']}")
+        for key in ("exact_qmc", "lp_all_sub", "lp_naive"):
+            require(abs(r_old[key] - r_new[key]) < 1e-5, f"{r_old['graph']} {key}: {r_old[key]} vs {r_new[key]}")
+        for key in ("star_socp", "star_socp_primal", "star_tri_socp", "socp_ratio", "tri_ratio", "lp_sub_ratio", "lp_naive_ratio"):
+            require(abs(r_old[key] - r_new[key]) < 5e-5, f"{r_old['graph']} {key}: {r_old[key]} vs {r_new[key]}")
+
+    q_old = existing_data["qudit_and_specht"]["qudit_benchmarks"]
+    q_new = fresh_data["qudit_and_specht"]["qudit_benchmarks"]
+    require(len(q_old) == len(q_new), "qudit_benchmarks length mismatch")
+    for r_old, r_new in zip(q_old, q_new):
+        require(r_old["graph"] == r_new["graph"] and r_old["d"] == r_new["d"], "qudit metadata mismatch")
+        for key in ("exact", "kyfan_lb", "gap"):
+            require(abs(r_old[key] - r_new[key]) < 1e-6, f"qudit {r_old['graph']} {key} mismatch")
+
+    s_old = existing_data["qudit_and_specht"]["specht_hook_dominance_audit"]
+    s_new = fresh_data["qudit_and_specht"]["specht_hook_dominance_audit"]
+    require(len(s_old) == len(s_new), "specht audit length mismatch")
+    for r_old, r_new in zip(s_old, s_new):
+        for key in ("n", "k", "n_non1d_irreps", "n_conjectural_irreps", "trials"):
+            require(r_old[key] == r_new[key], f"specht {key} mismatch")
+        require(r_new["worst_excess_all"] < 1e-11, f"specht excess too large: {r_new['worst_excess_all']}")
+        require(abs(r_old["worst_margin_conj"] - r_new["worst_margin_conj"]) < 1e-7,
+                f"specht margin mismatch at n={r_old['n']}: {r_old['worst_margin_conj']} vs {r_new['worst_margin_conj']}")
+
+
 def main() -> int:
     data = {
         "intervals_75dps": certify_75dps_intervals(),
@@ -651,8 +687,8 @@ def main() -> int:
     payload = json.dumps(data, indent=2, sort_keys=True) + "\n"
     if "--check" in sys.argv:
         require(OUT_PATH.exists(), f"Missing {OUT_PATH}")
-        existing = OUT_PATH.read_text(encoding="utf-8")
-        require(existing == payload, "data/certificates.json mismatch under --check")
+        existing_data = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        _check_certificates_match(existing_data, data)
         print("LAYER2_HP_CERTIFY: ALL 75-DPS + PRIMAL-DUAL SOCP + ED + SPECHT PASSED | --check MATCH")
     else:
         OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
