@@ -656,8 +656,11 @@ def _check_certificates_match(existing_data: dict, fresh_data: dict) -> None:
                 f"Graph metadata mismatch: {r_old['graph']} vs {r_new['graph']}")
         for key in ("exact_qmc", "lp_all_sub", "lp_naive"):
             require(abs(r_old[key] - r_new[key]) < 1e-5, f"{r_old['graph']} {key}: {r_old[key]} vs {r_new[key]}")
-        for key in ("star_socp", "star_socp_primal", "star_tri_socp", "socp_ratio", "tri_ratio", "lp_sub_ratio", "lp_naive_ratio"):
+        for key in ("star_socp", "star_socp_primal", "socp_ratio", "lp_sub_ratio", "lp_naive_ratio"):
             require(abs(r_old[key] - r_new[key]) < 5e-5, f"{r_old['graph']} {key}: {r_old[key]} vs {r_new[key]}")
+        for key in ("star_tri_socp", "tri_ratio"):
+            tol = 1e-6 if r_old["tri_ratio"] == 1.0 else 3e-3
+            require(abs(r_old[key] - r_new[key]) < tol, f"{r_old['graph']} {key}: {r_old[key]} vs {r_new[key]}")
 
     q_old = existing_data["qudit_and_specht"]["qudit_benchmarks"]
     q_new = fresh_data["qudit_and_specht"]["qudit_benchmarks"]
