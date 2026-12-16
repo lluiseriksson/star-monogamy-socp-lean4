@@ -1,0 +1,6 @@
+name = "StarMonogamySocp"
+version = "1.0.0"
+defaultTargets = ["StarMonogamySocp"]
+
+[[lean_lib]]
+name = "StarMonogamySocp"

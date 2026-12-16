@@ -1,0 +1,876 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=1.2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Id}{\mathbb{I}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\QMC}{\mathrm{QMC}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\SOCP}{\mathrm{SOCP}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\degG}{\operatorname{deg}}
+
+\title{\textbf{Exact Weighted Star Monogamy for Quantum Max \texorpdfstring{$d$}{d}-Cut:\\
+Ky Fan Laplacian Duality, Rotated Second-Order Cone Marginals,\\
+and Balanced Double-Star Exactness}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, Östersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Star-graph monogamy of entanglement bounds are a foundational tool for certifying ground-state energies of antiferromagnetic Heisenberg models (Quantum Max-Cut, QMC) and their qudit swap generalizations (Quantum Max $d$-Cut). Standard relaxations impose the linear unweighted star inequality $\sum_{j=1}^k x_j \le \frac{k+1}{2}$ (Anshu--Gosset--Morenz, 2020; Parekh--Thompson, 2021), which ignores edge-weight heterogeneity and overestimates weighted star energies by up to a factor of~$2$. We establish an exact conic and spectral theory of weighted star monogamy across five main theorems. First, for qubits ($d=2$), we give a self-contained Marshall--Lieb--Mattis proof that the maximum eigenvalue $\lambda^*(w)$ of any weighted star $H_{\QMC}(K_{1,k},w) = \sum_{j=1}^k w_j P^-_{0j}$ equals $\lambda_{\max}(\frac{1}{2}L(K_{1,k},w))$, the unique largest root of $\sum_{j=1}^k \frac{w_j}{2\lambda - w_j} = 1$, enclosed by a sharp closed-form algebraic sandwich using $S_p = \sum_j w_j^p$ that is exact at uniform weights and to subleading $O(1)$ order in the heavy-edge limit. Second, by rotated second-order cone (SOCP) duality, we prove a four-way equivalence characterizing the downward hull $\mathcal{M}_k^\downarrow$ of the exact $k$-leaf star singlet marginal body via the closed-form nonlinear inequality $\Phi_{\mathrm{star}}(x) := \min_{t\ge 0}\{t^2 + \sum_{j=1}^k (\sqrt{x_j}-t)_+^2\} \le \frac{1}{2}$ (evaluating in $O(k\log k)$ time and specializing at $k=2$ to the elliptic arc $x_1 + x_2 - \sqrt{x_1 x_2} \le \frac{3}{4}$ for $x_2 \ge \frac{1}{4}x_1$) and an exact $O(k)$-variable rotated-SOCP formulation. Third, we prove exact universal worst-case separation constants on $K_{1,k}$: $\sup \LP_{\mathrm{star}}/\SOCP_{\mathrm{star}} = 2$, while even the exponential all-subset polymatroid star LP ($\sum_{j\in S} x_j \le \frac{|S|+1}{2}$ for all $2^k-1$ nonempty subsets $S$) suffers the exact worst-case overestimation factor $4 - 2\sqrt{2} \approx 1.171573$. Fourth, lifting $\mathcal{M}_{\deg(v)}^\downarrow$ to arbitrary graphs $G=(V,E,w)$ yields a linear-size $O(|V|+|E|)$ global relaxation $\SOCP_{\mathrm{star}}(G,w)$ whose conic dual is the optimal Anderson weighted-star edge-splitting bound $\min_{w^{(u)}_{uv}+w^{(v)}_{uv}\ge w_{uv}} \sum_v \lambda^*(w^{(v)})$; we prove exactness ($0\%$ gap) on three infinite families---disjoint weighted stars, unweighted complete bipartite graphs $K_{a,b}$, and weighted balanced double stars $D_{m,m}(w_A,w_b,w_B)$ (specializing at $m=1$ to arbitrarily weighted $P_4$, via an exact $2$-dimensional singlet block)---and prove analytically that adding exact triangle splittings closes the gap to $0\%$ on every weighted $K_3$, unweighted $K_4$, and every even-$N$ open or periodic Majumdar--Ghosh chain ($\frac{3N-2}{4}$ open, $\frac{3N}{4}$ periodic). Fifth, for qudit Quantum Max $d$-Cut ($d\ge 2$), we construct an explicit $r$-color Slater determinant embedding intertwining the additive compound derivation $d\Gamma_r(\frac{1}{2}L(G,w))$ to prove the universal Ky Fan lower bound $\lambda_{\max}(H_{\mathrm{swap}}^{(d)}(G,w)) \ge \sum_{a=1}^{\min(d-1,|V|-1)} \mu_a(\frac{1}{2}L(G,w))$ on every weighted graph, prove exact equality for $d=2$ weighted stars (all $k$), $d\ge |V|-1$ on every weighted graph (via Caputo--Liggett--Richthammer sign-twist duality), and all unit-weight stars (via Jucys--Murphy contents), and formulate a higher-rank Hook-Dominance conjecture for $3\le d\le k-1$ supported across all $27$ non-one-dimensional Specht modules of $S_5, S_6, S_7$ ($240$ extreme weight trials, strictly positive margin on all $10$ conjectural non-hook irreps). All algebraic identities, $75$-digit interval tables, exact-diagonalization and primal--dual SOCP benchmarks, and $37$ auxiliary integer/cleared-denominator algebraic identities in pure-\texttt{Init} Lean~4.36.0 are verified in an open MIT repository.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Estimating the ground-state energy of local quantum spin Hamiltonians is a central problem connecting condensed-matter physics, quantum complexity theory, and semidefinite optimization. The canonical benchmark for two-local frustration and entanglement monogamy is \emph{Quantum Max-Cut} (QMC)~\cite{GP2019,AGM2020,PT2021}, defined on an undirected edge-weighted graph $G = (V, E, w)$ ($w_e \ge 0$) by the antiferromagnetic Heisenberg singlet-projector Hamiltonian on $(\mathbb{C}^2)^{\otimes |V|}$:
+\begin{equation}
+  \label{eq:qmc-def}
+  H_{\QMC}(G, w) := \sum_{\{u,v\}\in E} w_{uv} P^-_{uv},
+  \qquad P^-_{uv} := \frac{\Id - X_u X_v - Y_u Y_v - Z_u Z_v}{4} = \frac{\Id - \SWAP_{uv}}{2},
+\end{equation}
+where $P^-_{uv} = |\psi^-\rangle\langle\psi^-|_{uv}$ projects onto the two-qubit singlet $|\psi^-\rangle = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$, and $\OPT_{\QMC}(G, w) := \lambda_{\max}(H_{\QMC}(G, w))$. Its natural $\mathrm{SU}(d)$-symmetric qudit generalization, \emph{Quantum Max $d$-Cut}~\cite{KSV2025,JKKSW2026}, replaces qubits by $d$-level systems on $(\mathbb{C}^d)^{\otimes |V|}$ ($d \ge 2$) with the antisymmetric swap projector:
+\begin{equation}
+  \label{eq:qdcut-def}
+  H_{\mathrm{swap}}^{(d)}(G, w) := \sum_{\{u,v\}\in E} w_{uv} \frac{\Id - \SWAP_{uv}}{2}.
+\end{equation}
+
+Classical Anderson cluster bounds~\cite{Anderson1951} and Lieb--Mattis spin-ordering theory~\cite{LiebMattis1962} certify upper bounds on $\OPT_{\QMC}(G,w)$ by decomposing $G$ into tractable subgraphs, most notably vertex-centered stars. On an unweighted star $K_{1,k}$ with center $0$ and $k$ leaves, Anshu--Gosset--Morenz~\cite{AGM2020} and Parekh--Thompson~\cite{PT2021,PT2022} formalized the linear \emph{star monogamy bound}
+\begin{equation}
+  \label{eq:unweighted-star}
+  \sum_{j=1}^k \Tr(\rho P^-_{0j}) \le \frac{k + 1}{2},
+\end{equation}
+which underpins level-$2$ quantum Lasserre sum-of-squares (SoS) relaxations~\cite{PT2021,King2023,WCEHK2024}, improved matching-based approximation algorithms~\cite{LeeParekh2024,ALMP2025,WJK2026}, and recent scalable second-order cone programming (SOCP) relaxations using $3$-qubit reduced density matrices~\cite{HTPG2024}.
+
+However, on graphs with inhomogeneous edge weights---or even on unweighted trees where different edges incident to a vertex play distinct structural roles (such as leaf edges versus an interior bridge)---the single linear inequality~\eqref{eq:unweighted-star} is strictly loose. Knowing only $0 \le x_j \le 1$ and $\sum_{j=1}^k x_j \le \frac{k+1}{2}$ permits putting $x_1 = 1$ on a heavy edge while still assigning $x_2 = \frac{1}{2}$ to an adjacent edge, whereas exact quantum monogamy forces $x_2 = \frac{1}{4}$ whenever $x_1 = 1$ (since $x_1 = 1$ forces the two-qubit reduced state $\rho_{01} = |\psi^-\rangle\langle\psi^-|$ to be pure and hence decoupled from qubit~$2$, so $\rho_{02} = \rho_0 \otimes \rho_2 = \frac{1}{2}\Id \otimes \rho_2$ and $x_2 = \Tr(\rho_{02} P^-_{02}) = \frac{1}{4}\Tr(\rho_2) = \frac{1}{4}$). Even enforcing all $2^k - 1$ exponential subset inequalities $\sum_{j\in S} x_j \le \frac{|S|+1}{2}$ ($\emptyset \neq S \subseteq \{1,\dots,k\}$) fails to capture the curved boundary of the $k$-leaf quantum marginal body.
+
+In this paper we resolve the exact geometry, conic duality, separation constants, and qudit extensions of weighted star monogamy across five main theorems.
+
+\subsection{Setup and Notation}
+
+For a weighted graph $G = (V, E, w)$ with $w_e \ge 0$, let $L(G, w) := \sum_{\{u,v\}\in E} w_{uv}(e_u - e_v)(e_u - e_v)^\top \in \mathbb{R}^{|V|\times |V|}$ denote its combinatorial graph Laplacian, with eigenvalues ordered $\mu_1(\frac{1}{2}L(G,w)) \ge \mu_2(\frac{1}{2}L(G,w)) \ge \dots \ge \mu_{|V|}(\frac{1}{2}L(G,w)) = 0$. For the $k$-leaf weighted star $K_{1,k}$ (center $0$, leaves $1,\dots,k$, weights $w = (w_1,\dots,w_k) \in \mathbb{R}_{\ge 0}^k$), we write $S_p := \sum_{j=1}^k w_j^p$ ($p=1,2,3$), $w_{\max} := \max_{1\le j\le k} w_j$, and
+\begin{equation}
+  \label{eq:lambda-star-def}
+  \lambda^*(w) := \lambda_{\max}\!\left(\frac{1}{2} L(K_{1,k}, w)\right),
+\end{equation}
+with the convention $\lambda^*(0) = 0$. We denote by $\mathcal{D}(\Hilb)$ the set of density operators ($\rho \succeq 0$, $\Tr\rho = 1$), by $\mathcal{M}_k := \{(\Tr(\rho P^-_{01}), \dots, \Tr(\rho P^-_{0k})) : \rho \in \mathcal{D}((\mathbb{C}^2)^{\otimes(k+1)})\} \subset [0,1]^k$ the exact $k$-leaf QMC star singlet marginal body, and by $\mathcal{M}_k^\downarrow := \{x \in \mathbb{R}_{\ge 0}^k : \exists y \in \mathcal{M}_k,\ x \le y\}$ its downward hull in the nonnegative orthant. For any real $a$, $a_+ := \max(a, 0)$. For a vertex $v \in V$, $\delta(v) \subset E$ denotes the set of edges incident to $v$, and $x_{\delta(v)} := (x_e)_{e\in\delta(v)}$.
+
+\subsection{Main Theorems}
+
+\begin{theorem}[Exact Weighted Star Spectrum, Secular Law, and Sharp Algebraic Sandwich]
+\label{thm:weighted-star}
+Let $k \ge 1$ and $w = (w_1, \dots, w_k) \in \mathbb{R}_{\ge 0}^k \setminus \{0\}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Exact $1$-magnon Laplacian reduction.)} The maximum eigenvalue of the qubit Quantum Max-Cut Hamiltonian on the weighted star $K_{1,k}$ is given identically by
+  \begin{equation}
+    \label{eq:star-lap-eq}
+    \lambda_{\max}\!\left(H_{\QMC}(K_{1,k}, w)\right)
+    = \lambda_{\max}\!\left(\frac{1}{2} L(K_{1,k}, w)\right)
+    = \lambda^*(w),
+  \end{equation}
+  attained in the $1$-magnon sector ($S^z_{\mathrm{tot}} = \frac{k-1}{2}$). Moreover, $\lambda^*(w)$ is the unique real root strictly larger than $\frac{1}{2} w_{\max}$ of the exact secular equation
+  \begin{equation}
+    \label{eq:secular}
+    \sum_{j:\, w_j > 0} \frac{w_j}{2\lambda - w_j} = 1
+    \qquad\Longleftrightarrow\qquad
+    2\lambda = S_1 + \sum_{j:\, w_j > 0} \frac{w_j^2}{2\lambda - w_j}.
+  \end{equation}
+  \item \emph{(Sharp closed-form algebraic sandwich.)} Writing $\bar{w} := S_3 / S_2 \in (0, w_{\max}]$, the exact root $\lambda^*(w)$ satisfies
+  \begin{equation}
+    \label{eq:sandwich}
+    \frac{S_1 + \bar{w} + \sqrt{(S_1 - \bar{w})^2 + 4 S_2}}{4}
+    \;\le\; \lambda^*(w) \;\le\;
+    \frac{S_1 + w_{\max} + \sqrt{(S_1 - w_{\max})^2 + 4 S_2}}{4}.
+  \end{equation}
+  Both inequalities hold with exact equality whenever all nonzero entries of $w$ are equal (giving $\lambda^* = \frac{m+1}{2} c$ for $m$ edges of weight $c$), and both match the exact asymptotic expansion $\lambda^*(M, 1, \dots, 1) = M + \frac{k-1}{4} + O(M^{-1})$ to leading and subleading $O(1)$ order as $M \to \infty$. At $k = 2$,~\eqref{eq:secular} solves in closed form to $\lambda^*(w_1, w_2) = \frac{1}{2}\bigl(w_1 + w_2 + \sqrt{w_1^2 - w_1 w_2 + w_2^2}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Nonlinear Star-Monogamy Body and Rotated-SOCP Characterization]
+\label{thm:socp-body}
+For every $k \ge 1$ and every $x = (x_1, \dots, x_k) \in \mathbb{R}_{\ge 0}^k$, the following four conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item $x \in \mathcal{M}_k^\downarrow$ (i.e., there exists $\rho \in \mathcal{D}((\mathbb{C}^2)^{\otimes(k+1)})$ with $x_j \le \Tr(\rho P^-_{0j})$ for all $j = 1,\dots,k$);
+  \item $\sum_{j=1}^k w_j x_j \le \lambda^*(w)$ for every $w \in \mathbb{R}_{\ge 0}^k$;
+  \item $x$ satisfies the exact nonlinear star-monogamy inequality
+  \begin{equation}
+    \label{eq:phi-star}
+    \Phi_{\mathrm{star}}(x) := \min_{t \ge 0}\left\{t^2 + \sum_{j=1}^k \bigl(\sqrt{x_j} - t\bigr)_+^2\right\} \le \frac{1}{2};
+  \end{equation}
+  \item there exist scalars $\mu \ge 0$ and $c_1, \dots, c_k, b_1, \dots, b_k \ge 0$ satisfying the $O(k)$-size rotated second-order cone system
+  \begin{equation}
+    \label{eq:rotated-socp}
+    \mu + \sum_{j=1}^k c_j \le \frac{1}{2},
+    \qquad b_j^2 \le \mu\, c_j,
+    \qquad x_j \le \mu + c_j + 2 b_j \qquad (j = 1,\dots,k).
+  \end{equation}
+\end{enumerate}
+Furthermore:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Exact $O(k\log k)$ active-prefix evaluation.)} Sorting $y_1 \ge y_2 \ge \dots \ge y_k \ge 0$ where $y_j := \sqrt{x_j}$, we have $\Phi_{\mathrm{star}}(0) = 0$, while for $x \neq 0$ the unique active cutoff $m := \max\bigl\{r \in \{1,\dots,k\} : y_r > \frac{1}{r+1}\sum_{j=1}^r y_j\bigr\}$ satisfies
+  \begin{equation}
+    \label{eq:phi-star-closed}
+    \Phi_{\mathrm{star}}(x) = \sum_{j=1}^m x_j - \frac{1}{m+1}\Bigl(\sum_{j=1}^m \sqrt{x_j}\Bigr)^2,
+  \end{equation}
+  achieved at $t^* = \frac{1}{m+1}\sum_{j=1}^m y_j$. At $k = 2$ (assuming $x_1 \ge x_2 \ge 0$),~\eqref{eq:phi-star} simplifies explicitly to the elliptic arc $x_1 + x_2 - \sqrt{x_1 x_2} \le \frac{3}{4}$ for $x_2 \ge \frac{1}{4} x_1$ and $x_1 \le 1$ for $x_2 \le \frac{1}{4} x_1$.
+  \item \emph{(Explicit Pareto frontier realization.)} Every vector $x \in \mathbb{R}_{>0}^k$ with $\Phi_{\mathrm{star}}(x) = \frac{1}{2}$ and active set $\{1,\dots,k\}$ is uniquely parametrized by $u \in \operatorname{relint}(\Delta_{k-1}) := \{u \in \mathbb{R}_{>0}^k : \sum_{j=1}^k u_j = 1\}$ (with boundary points $u \in \partial\Delta_{k-1}$ realizing Pareto faces of strictly smaller active support) via
+  \begin{equation}
+    \label{eq:pareto-param}
+    x_j(u) = \frac{(1 + u_j)^2}{2\bigl(1 + \sum_{m=1}^k u_m^2\bigr)} \qquad (j = 1,\dots,k),
+  \end{equation}
+  realized exactly as $x_j(u) = \langle\psi(u)|P^-_{0j}|\psi(u)\rangle$ by the $(k+1)$-qubit $1$-magnon pure state
+  \begin{equation}
+    \label{eq:pareto-state}
+    |\psi(u)\rangle := \frac{1}{\sqrt{1 + \sum_{m=1}^k u_m^2}}\Bigl(|\downarrow_0 \uparrow_1 \cdots \uparrow_k\rangle - \sum_{j=1}^k u_j |\uparrow_0 \cdots \downarrow_j \cdots \uparrow_k\rangle\Bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Worst-Case Separation Constants Against Linear Star LPs]
+\label{thm:separation}
+For any weighted graph $G = (V, E, w)$, define the linear unweighted star LP, the exponential all-subset polymatroid star LP, and the rotated-SOCP star relaxation by
+\begin{align}
+  \label{eq:lp-star-def}
+  \LP_{\mathrm{star}}(G, w) &:= \max\Bigl\{\sum_{e\in E} w_e x_e : x \in [0,1]^E,\ \sum_{e\in\delta(v)} x_e \le \frac{\degG(v)+1}{2}\ \forall v \in V\Bigr\},\\
+  \label{eq:lp-sub-def}
+  \LP_{\mathrm{all\text{-}sub}}(G, w) &:= \max\Bigl\{\sum_{e\in E} w_e x_e : x \in [0,1]^E,\ \sum_{e\in S} x_e \le \frac{|S|+1}{2}\ \forall v\in V,\ \emptyset \neq S \subseteq \delta(v)\Bigr\},\\
+  \label{eq:socp-star-def}
+  \SOCP_{\mathrm{star}}(G, w) &:= \max\Bigl\{\sum_{e\in E} w_e x_e : x \in [0,1]^E,\ x_{\delta(v)} \in \mathcal{M}_{\degG(v)}^\downarrow\ \forall v \in V\Bigr\}.
+\end{align}
+On weighted stars $K_{1,k}$, where $\SOCP_{\mathrm{star}}(K_{1,k}, w) = \OPT_{\QMC}(K_{1,k}, w) = \lambda^*(w)$ identically:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Naive unweighted star LP separation.)} For every $k \ge 1$ and $w \in \mathbb{R}_{>0}^k$, $\LP_{\mathrm{star}}(K_{1,k}, w) / \lambda^*(w) < 2$, and this constant is sharp:
+  \begin{equation}
+    \label{eq:sep-naive}
+    \sup_{k \ge 1,\, w \in \mathbb{R}_{>0}^k} \frac{\LP_{\mathrm{star}}(K_{1,k}, w)}{\SOCP_{\mathrm{star}}(K_{1,k}, w)} = 2,
+  \end{equation}
+  approached along odd $k = 2m - 1$ by $m$ unit-weight edges and $m - 1$ edges of weight $\varepsilon \to 0^+$, which gives $\frac{2m}{m+1} \to 2$.
+  \item \emph{(Exponential all-subset polymatroid star LP separation.)} For every $k \ge 1$ and $w \in \mathbb{R}_{\ge 0}^k \setminus \{0\}$, $\LP_{\mathrm{all\text{-}sub}}(K_{1,k}, w) = \frac{1}{2}(S_1 + w_{\max})$, and the exact universal worst-case ratio is
+  \begin{equation}
+    \label{eq:sep-sub}
+    \sup_{k \ge 1,\, w \in \mathbb{R}_{>0}^k} \frac{\LP_{\mathrm{all\text{-}sub}}(K_{1,k}, w)}{\SOCP_{\mathrm{star}}(K_{1,k}, w)} = 4 - 2\sqrt{2} \approx 1.171573,
+  \end{equation}
+  attained asymptotically as $k \to \infty$ by the single-heavy-edge family $w = \bigl(1, \frac{2}{k-1}, \dots, \frac{2}{k-1}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Global Star-SOCP Duality and Exact Graph Families]
+\label{thm:global-socp}
+Let $G = (V, E, w)$ be any finite graph with nonnegative edge weights $w_e \ge 0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Soundness, linear conic size, and optimal Anderson star-splitting duality.)} The relaxation $\SOCP_{\mathrm{star}}(G, w)$ is formulated with $|V| + 5|E|$ scalar variables and $2|E|$ three-dimensional rotated second-order cones, obeys the hierarchy
+  \begin{equation}
+    \label{eq:hierarchy}
+    \OPT_{\QMC}(G, w) \;\le\; \SOCP_{\mathrm{star}}(G, w) \;\le\; \LP_{\mathrm{all\text{-}sub}}(G, w) \;\le\; \LP_{\mathrm{star}}(G, w),
+  \end{equation}
+  and admits the exact conic dual representation as the optimal vertex-centered Anderson weighted-star edge splitting:
+  \begin{equation}
+    \label{eq:anderson-dual}
+    \SOCP_{\mathrm{star}}(G, w)
+    = \min_{\substack{w^{(v)} \in \mathbb{R}_{\ge 0}^{\delta(v)}\ (\forall v \in V)\\ w^{(u)}_{uv} + w^{(v)}_{uv} \ge w_{uv}\ (\forall \{u,v\}\in E)}}
+      \sum_{v \in V} \lambda^*\!\left(w^{(v)}\right).
+  \end{equation}
+  \item \emph{(Exactness on three infinite families.)} Exact equality $\OPT_{\QMC}(G, w) = \SOCP_{\mathrm{star}}(G, w)$ ($0\%$ relaxation gap) holds for:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+    \item every disjoint union of arbitrarily weighted stars $K_{1,k}(w)$;
+    \item every unweighted complete bipartite graph $K_{a,b}$ ($1 \le a \le b$), where $\OPT_{\QMC}(K_{a,b}, \mathbf{1}) = \SOCP_{\mathrm{star}}(K_{a,b}, \mathbf{1}) = \frac{a(b+1)}{2}$ (in particular $C_4 = K_{2,2}$ has exact value $3$);
+    \item every weighted balanced double star $D_{m,m}(w_A, w_b, w_B)$ ($m \ge 1$, two hubs $u,v$ linked by a bridge of weight $w_b > 0$ with $m$ leaves of weight $w_A > 0$ at $u$ and $m$ leaves of weight $w_B > 0$ at $v$), where the optimal dual bridge split $\alpha^* = \frac{w_A}{w_A + w_B}$ matches an exact $2$-dimensional $S_{\mathrm{tot}}=0$ singlet block and yields ($\beta := \frac{w_b}{w_A + w_B}$)
+    \begin{equation}
+      \label{eq:dmm-exact}
+      \OPT_{\QMC}\bigl(D_{m,m}(w_A, w_b, w_B)\bigr)
+      = (w_A + w_B)\,\frac{m + 1 + 2\beta + \sqrt{(m+1)^2 - 4\beta + 4\beta^2}}{4}.
+    \end{equation}
+    Specializing to $m = 1$ covers every arbitrarily weighted $4$-vertex path $P_4(w_1, w_2, w_3)$ ($w_1, w_2, w_3 > 0$), giving
+    \begin{equation}
+      \label{eq:p4-exact}
+      \OPT_{\QMC}\bigl(P_4(w_1, w_2, w_3)\bigr) = \frac{w_1 + w_2 + w_3 + \sqrt{(w_1 + w_3)^2 - w_2(w_1 + w_3) + w_2^2}}{2},
+    \end{equation}
+    which notably depends on $(w_1, w_3)$ only through $w_1 + w_3$. At unit weights ($w_A = w_b = w_B = 1$), $\OPT_{\QMC}(D_{m,m}, \mathbf{1}) = \frac{m + 2 + \sqrt{m^2 + 2m}}{2}$; in particular, on the unweighted $6$-vertex tree $D_{2,2}$, $\OPT_{\QMC} = \SOCP_{\mathrm{star}} = 2 + \sqrt{2}$, strictly beating both $\LP_{\mathrm{all\text{-}sub}} = 3.5$ ($\LP_{\mathrm{all\text{-}sub}}/\OPT \approx 1.02513$) and $\LP_{\mathrm{star}} = 4$ (realizing the exact separation ratio $\LP_{\mathrm{star}}/\OPT_{\QMC} = \frac{4}{2+\sqrt{2}} = 4 - 2\sqrt{2}$ on an unweighted tree).
+  \end{enumerate}
+  \item \emph{(Star+Triangle dual strengthening and exact Majumdar--Ghosh closure.)} Augmenting~\eqref{eq:anderson-dual} with edge-weight splittings onto graph triangles $T = \{i,j,k\}$ using the exact weighted-triangle eigenvalue $\lambda_\triangle(a,b,c) = \frac{1}{2}(a+b+c+\sqrt{a^2+b^2+c^2-ab-bc-ca})$ yields a sound upper bound $\SOCP_{\mathrm{star}+\triangle}(G, w)$ that is analytically exact ($0\%$ gap) on every weighted triangle $K_3(a,b,c)$, on the unweighted complete graph $K_4$ ($\OPT_{\QMC}(K_4,\mathbf{1}) = 3$), on every even-$N$ open Majumdar--Ghosh chain ($N = 2p \ge 4$, $J_1 = 1$, $J_2 = \frac{1}{2}$, where $\OPT_{\QMC} = \SOCP_{\mathrm{star}+\triangle} = \frac{3N - 2}{4}$), and on every even-$N$ periodic Majumdar--Ghosh ring ($N = 2p \ge 6$, where $\OPT_{\QMC} = \SOCP_{\mathrm{star}+\triangle} = \frac{3N}{4}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Qudit Quantum Max \texorpdfstring{$d$}{d}-Cut: Universal \texorpdfstring{$r$}{r}-Fermion Ky Fan Lower Bound and Exact Regimes]
+\label{thm:qudit}
+Let $d \ge 2$ and let $G = (V, E, w)$ be any finite graph with $n = |V| \ge 2$ and $w_e \ge 0$. Set $r := \min(d - 1, n - 1)$, and for any linear operator $A$ on $\mathbb{C}^n$ let $d\Gamma_r(A)$ denote its $r$-th additive compound (fermionic derivation lift) on $\bigwedge^r \mathbb{C}^n$, defined on wedge products by
+\begin{equation}
+  \label{eq:add-compound-def}
+  d\Gamma_r(A)(v_1 \wedge \dots \wedge v_r)
+  := \sum_{a=1}^r v_1 \wedge \dots \wedge (A v_a) \wedge \dots \wedge v_r.
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Universal $r$-fermion Ky Fan Laplacian lower bound.)} There is an explicit isometric embedding $\iota_r : \bigwedge^r \mathbb{C}^n \hookrightarrow (\mathbb{C}^d)^{\otimes n}$ of antisymmetrized $r$-color Slater determinants intertwining the additive compound $d\Gamma_r(\frac{1}{2}L(G,w))$ with $H_{\mathrm{swap}}^{(d)}(G, w)$, proving
+  \begin{equation}
+    \label{eq:kyfan-lb}
+    \lambda_{\max}\!\left(H_{\mathrm{swap}}^{(d)}(G, w)\right)
+    \;\ge\; \sum_{a=1}^{\min(d-1,\, n-1)} \mu_a\!\left(\frac{1}{2} L(G, w)\right).
+  \end{equation}
+  \item \emph{(Exact regimes.)} Equality holds in~\eqref{eq:kyfan-lb} in all three of the following complete regimes:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+    \item $d = 2$ on every weighted star $K_{1,k}$ ($k \ge 1$, $w \in \mathbb{R}_{\ge 0}^k$, Theorem~\ref{thm:weighted-star}(a));
+    \item $d \ge n - 1$ on \emph{every} finite weighted graph $G = (V, E, w)$ with $n = |V| \ge 2$ (in particular, $d \ge k$ on every weighted star $K_{1,k}$), proved for $d = n - 1$ as a sign-twist Schur--Weyl corollary of the Caputo--Liggett--Richthammer theorem~\cite{CLR2010} on Aldous's spectral gap conjecture, and trivially for $d \ge n$;
+    \item unit-weight stars $K_{1,k}$ ($w = \mathbf{1}_k$) for every $d \ge 2$ and every $k \ge 1$, giving $\frac{k + \min(d-1, k)}{2}$ via the Jucys--Murphy content bound.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+By Schur--Weyl duality, $(\mathbb{C}^d)^{\otimes (k+1)}$ decomposes into Specht modules $S^\lambda$ of $S_{k+1}$ with at most $d$ rows ($\ell(\lambda) \le d$). Since $\mathbb{C}^{k+1} = \mathbb{C}\mathbf{1} \oplus \mathbf{1}^\perp$ decomposes as an $S_{k+1}$-module into $\bigwedge^{d-1}\mathbb{C}^{k+1} \cong \bigwedge^{d-1}(\mathbf{1}^\perp) \oplus (\mathbf{1} \wedge \bigwedge^{d-2}(\mathbf{1}^\perp)) \cong S^{(k+2-d, 1^{d-1})} \oplus S^{(k+3-d, 1^{d-2})}$, and the top $d-1$ eigenvectors of $L(K_{1,k}, w)$ lie in $\mathbf{1}^\perp$, the hook Specht module $S^{(k+2-d, 1^{d-1})} \cong \bigwedge^{d-1}(\mathbf{1}^\perp)$ attains the exact Ky Fan eigenvalue $\sum_{a=1}^{d-1} \mu_a(\frac{1}{2}L(K_{1,k}, w))$. Extending Theorem~\ref{thm:qudit}(b) to weighted stars in the remaining intermediate regime $3 \le d \le k-1$ is equivalent, via the sign twist $\nu = \lambda'$, to a higher-rank Aldous spectral comparison conjecture on weighted stars:
+
+\begin{conjecture}[Weighted Star Hook-Dominance / Higher-Rank Aldous Conjecture]
+\label{conj:hook-dom}
+For every $k \ge 4$, every $d \in \{3, \dots, k-1\}$, every $w \in \mathbb{R}_{\ge 0}^k$, and every partition $\lambda \vdash (k+1)$ with $\ell(\lambda) \le d$ (equivalently, every transpose partition $\nu = \lambda'$ with first row $\nu_1 \le d$),
+\begin{equation}
+  \label{eq:hook-dom-conj}
+  \begin{aligned}
+    \lambda_{\max}\!\left(H_{\mathrm{swap}}(K_{1,k}, w)\Big|_{S^\lambda}\right)
+    &\le \sum_{a=1}^{d-1} \mu_a\!\left(\frac{1}{2} L(K_{1,k}, w)\right)\\
+    \iff\quad
+    \lambda_{\min}\!\left(\frac{1}{2} L_{\mathrm{IP}}(K_{1,k}, w)\Big|_{S^\nu}\right)
+    &\ge \sum_{a=d}^{k} \mu_a\!\left(\frac{1}{2} L(K_{1,k}, w)\right),
+  \end{aligned}
+\end{equation}
+where $L_{\mathrm{IP}}(K_{1,k},w) := \sum_{j=1}^k w_j(\Id - \tau_{0j})$ is the interchange-process Laplacian.
+\end{conjecture}
+
+\begin{remark}[Scope, Relation to Prior Work, and Verification Boundaries]
+\label{rem:scope}
+Three scope boundaries are stated explicitly. First, Theorem~\ref{thm:weighted-star}(a) is a self-contained specialization of the Marshall--Lieb--Mattis spin-ordering principle~\cite{LiebMattis1962} to weighted stars, paired with the exact arrowhead secular equation and closed-form sandwich in Theorem~\ref{thm:weighted-star}(b); likewise, Theorem~\ref{thm:qudit}(b)(ii) is a sign-twist Schur--Weyl corollary of Caputo--Liggett--Richthammer~\cite{CLR2010}. Second, Huber--Thompson--Parekh--Gharibian~\cite{HTPG2024} introduced scalable SOCP relaxations for QMC using $3$-qubit reduced density matrices (triangles and paths of length~$2$) alongside linear star constraints, whereas our Theorem~\ref{thm:socp-body} characterizes the exact $k$-leaf nonlinear star marginal body $\mathcal{M}_k^\downarrow$ for arbitrary degree $k \ge 1$ in $O(k)$ rotated-SOC constraints; the two mechanisms are complementary (as demonstrated by $\SOCP_{\mathrm{star}+\triangle}$ on $K_4$ and Majumdar--Ghosh chains in Theorem~\ref{thm:global-socp}(c) and Table~\ref{tab:graphs}). Third, Conjecture~\ref{conj:hook-dom} for $3 \le d \le k-1$ is an open problem (numerically audited across all $27$ non-one-dimensional Specht modules of $S_5, S_6, S_7$ over $240$ extreme weight draws, with strictly positive margin $\ge 1.29\times 10^{-5}$ on all $10$ conjectural non-hook irreps in Table~\ref{tab:qudit}), and all operator-norm, Perron--Frobenius, conic-duality, Slater-embedding, and representation-theoretic proofs in Sections~\ref{sec:star-proof}--\ref{sec:qudit-proof} are established analytically in this manuscript; our companion standalone pure-\texttt{Init} Lean~4.36.0 module (\path{lean/StarMonogamySocp/CoreAlgebra.lean}) formally machine-checks $37$ auxiliary universal integer and cleared-denominator algebraic identities strictly within \texttt{\{propext, Quot.sound\}}, complemented by an AST-audited zero-float SymPy certifier (where \texttt{AST=(0,0,0)} denotes zero floating-point literals, zero \texttt{float()}/\texttt{Float()} calls, and zero \texttt{.evalf()}/\texttt{.n()} calls in the script abstract syntax tree), $75$-digit \texttt{mpmath.iv} interval certificates, exact diagonalization, and primal--dual SOCP/LP checks (Appendix~\ref{app:verification}).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:weighted-star}: Exact Weighted Star Spectrum and Algebraic Sandwich}
+\label{sec:star-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted-star}]
+\textbf{Part (a).} Removing any zero-weight leaf leaves both $H_{\QMC}(K_{1,k}, w)$ (up to tensoring with $\Id$) and the nonzero spectrum of $L(K_{1,k}, w)$ unchanged; hence we may assume without loss of generality that $w_j > 0$ for all $j = 1,\dots,k$.
+
+Write $H(w) := H_{\QMC}(K_{1,k}, w) = \sum_{j=1}^k w_j P^-_{0j}$ on $(\mathbb{C}^2)^{\otimes (k+1)}$. Because each $P^-_{0j} = \frac{1}{4}\Id - \vec{S}_0 \cdot \vec{S}_j$ commutes with the global $\mathrm{SU}(2)$ spin generators $S^a_{\mathrm{tot}} = \sum_{i=0}^k S^a_i$ ($a \in \{x,y,z\}$), $H(w)$ preserves both the total magnetization $S^z_{\mathrm{tot}}$ (equivalently the number $n_\downarrow \in \{0,\dots,k+1\}$ of down spins) and the total spin Casimir $S_{\mathrm{tot}}^2$.
+
+In the $1$-magnon subspace $\Hilb_1 := \operatorname{span}\{|0\rangle, |1\rangle, \dots, |k\rangle\}$ ($n_\downarrow = 1$), where $|0\rangle := |\downarrow_0 \uparrow_1 \cdots \uparrow_k\rangle$ and $|j\rangle := |\uparrow_0 \cdots \downarrow_j \cdots \uparrow_k\rangle$ ($j=1,\dots,k$), direct action of $P^-_{0j} = |\psi^-\rangle\langle\psi^-|_{0j}$ gives
+\[
+  P^-_{0j}|0\rangle = \frac{1}{2}(|0\rangle - |j\rangle), \qquad
+  P^-_{0j}|j\rangle = \frac{1}{2}(|j\rangle - |0\rangle), \qquad
+  P^-_{0j}|m\rangle = 0 \quad (m \notin \{0,j\}).
+\]
+Hence the matrix of $H(w)|_{\Hilb_1}$ in the orthonormal basis $\{|0\rangle, |1\rangle, \dots, |k\rangle\}$ is identically $\frac{1}{2} L(K_{1,k}, w)$, which immediately yields $\lambda_{\max}(H(w)) \ge \lambda_{\max}(\frac{1}{2}L(K_{1,k}, w)) = \lambda^*(w)$.
+
+To prove equality on the full space $(\mathbb{C}^2)^{\otimes(k+1)}$, note first that on $n_\downarrow = 0$ and $n_\downarrow = k+1$, $H(w) = 0$. Fix any $n_\downarrow \in \{1, \dots, k\}$ and consider the weight space $\Hilb_{n_\downarrow}$ of dimension $\binom{k+1}{n_\downarrow}$. Conjugate $H(w)$ by the diagonal unitary Marshall-sign operator $U := Z_0$ (acting as $+1$ on $|\uparrow_0\rangle$ and $-1$ on $|\downarrow_0\rangle$):
+\[
+  \widetilde{H}(w) := Z_0 H(w) Z_0 = \sum_{j=1}^k \frac{w_j}{2}\bigl(\Id - Z_0 \SWAP_{0j} Z_0\bigr).
+\]
+On any computational basis state $|\mathbf{s}\rangle \in \Hilb_{n_\downarrow}$, if $s_0 = s_j$ then $(\Id - Z_0 \SWAP_{0j} Z_0)|\mathbf{s}\rangle = 0$; if $s_0 \neq s_j$ then swapping sites $0$ and $j$ flips $s_0$, so $Z_0 \SWAP_{0j} Z_0 |\mathbf{s}\rangle = -|\mathbf{s}^{(0j)}\rangle$, whence the off-diagonal matrix entry between $|\mathbf{s}\rangle$ and $|\mathbf{s}^{(0j)}\rangle$ equals $+\frac{1}{2} w_j > 0$. Since the star transpositions $\{(0, j)\}_{j=1}^k$ generate the full symmetric group $S_{k+1}$, the nonnegative matrix $\widetilde{H}(w)|_{\Hilb_{n_\downarrow}}$ is irreducible. By the Perron--Frobenius theorem~\cite{HornJohnson2013}, its largest eigenvalue in $\Hilb_{n_\downarrow}$ is simple and admits a unique (up to positive scalar) strictly positive eigenvector $|\tilde{\psi}_w\rangle$.
+
+Compare $H(w)$ with the uniform-weight star $H(\mathbf{1}) = \sum_{j=1}^k P^-_{0j} = \frac{k}{4}\Id - \frac{1}{2}(S_{\mathrm{tot}}^2 - S_0^2 - S_{\text{leaves}}^2)$. On $(\mathbb{C}^2)^{\otimes(k+1)}$, $S_{\text{leaves}} \le \frac{k}{2}$ and $S_{\mathrm{tot}} \ge |S_{\text{leaves}} - \frac{1}{2}|$, so $S_{\text{leaves}}(S_{\text{leaves}}+1) - S_{\mathrm{tot}}(S_{\mathrm{tot}}+1)$ is uniquely maximized when $S_{\text{leaves}} = \frac{k}{2}$ and $S_{\mathrm{tot}} = \frac{k-1}{2}$ (giving $\lambda_{\max}(H(\mathbf{1})) = \frac{k+1}{2}$). Since every $n_\downarrow \in \{1,\dots,k\}$ satisfies $|S^z_{\mathrm{tot}}| = |\frac{k+1}{2} - n_\downarrow| \le \frac{k-1}{2}$, the $S_{\mathrm{tot}} = \frac{k-1}{2}$ eigenspace intersects $\Hilb_{n_\downarrow}$ nontrivially; consequently, the unique strictly positive Perron--Frobenius top eigenvector $|\tilde{\phi}_{\mathbf{1}}\rangle$ of $\widetilde{H}(\mathbf{1})|_{\Hilb_{n_\downarrow}}$ satisfies $Z_0|\tilde{\phi}_{\mathbf{1}}\rangle \in \Hilb(S_{\mathrm{tot}} = \frac{k-1}{2})$ (following the classic Lieb--Mattis argument~\cite{LiebMattis1962}). Because both $|\tilde{\psi}_w\rangle$ and $|\tilde{\phi}_{\mathbf{1}}\rangle$ have strictly positive entries in the computational basis of $\Hilb_{n_\downarrow}$, their inner product is strictly positive:
+\[
+  \langle Z_0\tilde{\phi}_{\mathbf{1}} | Z_0\tilde{\psi}_w \rangle = \langle \tilde{\phi}_{\mathbf{1}} | \tilde{\psi}_w \rangle > 0.
+\]
+Since $H(w)$ commutes with $S_{\mathrm{tot}}^2$, its eigenspaces decompose orthogonally by total spin $S_{\mathrm{tot}}$; the non-orthogonality forces the simple top eigenvector $Z_0|\tilde{\psi}_w\rangle$ of $H(w)|_{\Hilb_{n_\downarrow}}$ to lie in the $S_{\mathrm{tot}} = \frac{k-1}{2}$ sector. By $\mathrm{SU}(2)$ invariance, the spectrum of $H(w)$ on the $S_{\mathrm{tot}} = \frac{k-1}{2}$ sector is identical in every $S^z_{\mathrm{tot}}$ weight space $|S^z_{\mathrm{tot}}| \le \frac{k-1}{2}$ and is therefore already completely realized in $\Hilb_1$ ($S^z_{\mathrm{tot}} = \frac{k-1}{2}$). This proves~\eqref{eq:star-lap-eq}.
+
+For the secular equation~\eqref{eq:secular}, write $2\lambda\Id_{k+1} - L(K_{1,k}, w)$ in block arrowhead form:
+\begin{equation}
+  \label{eq:arrowhead}
+  2\lambda\Id_{k+1} - L(K_{1,k}, w)
+  = \begin{pmatrix} 2\lambda - S_1 & w^\top \\ w & \diag(2\lambda - w_1, \dots, 2\lambda - w_k) \end{pmatrix}.
+\end{equation}
+For any $\lambda > \frac{1}{2} w_{\max}$, the lower-right diagonal block is strictly positive definite, so taking its Schur complement gives
+\begin{equation}
+  \label{eq:secular-det}
+  \det\bigl(2\lambda\Id_{k+1} - L(K_{1,k}, w)\bigr)
+  = \Bigl(\prod_{j=1}^k (2\lambda - w_j)\Bigr)\Bigl(2\lambda - S_1 - \sum_{j=1}^k \frac{w_j^2}{2\lambda - w_j}\Bigr).
+\end{equation}
+Since $S_1 + \sum_{j=1}^k \frac{w_j^2}{2\lambda - w_j} = \sum_{j=1}^k w_j\bigl(1 + \frac{w_j}{2\lambda - w_j}\bigr) = 2\lambda \sum_{j=1}^k \frac{w_j}{2\lambda - w_j}$, the Schur complement vanishes at $\lambda > \frac{1}{2}w_{\max}$ if and only if $f(\lambda) := \sum_{j=1}^k \frac{w_j}{2\lambda - w_j} = 1$. On $(\frac{1}{2}w_{\max}, \infty)$, $f$ is continuous and strictly decreasing ($f'(\lambda) = -2\sum_j w_j/(2\lambda - w_j)^2 < 0$) with $\lim_{\lambda \to (w_{\max}/2)^+} f(\lambda) = +\infty$ and $\lim_{\lambda \to +\infty} f(\lambda) = 0$; hence~\eqref{eq:secular} has a unique root $\lambda^*(w) \in (\frac{1}{2}w_{\max}, \infty)$, which must be the largest eigenvalue of $\frac{1}{2}L(K_{1,k}, w)$ by Cauchy interlacing (removing row/column~$0$ leaves $\diag(w_1/2, \dots, w_k/2)$, forcing $\mu_1 \ge \frac{1}{2}w_{\max} \ge \mu_2$).
+
+\textbf{Part (b).} Let $\lambda := \lambda^*(w) > \frac{1}{2}w_{\max}$ (assuming without loss of generality all $w_j > 0$). For the upper bound in~\eqref{eq:sandwich}, since $0 < w_j \le w_{\max} < 2\lambda$ implies $(2\lambda - w_j)^{-1} \le (2\lambda - w_{\max})^{-1}$, the second form of~\eqref{eq:secular} gives
+\[
+  2\lambda - S_1 = \sum_{j=1}^k \frac{w_j^2}{2\lambda - w_j} \le \frac{S_2}{2\lambda - w_{\max}}
+  \implies (2\lambda - S_1)(2\lambda - w_{\max}) \le S_2.
+\]
+Solving this convex quadratic inequality for $2\lambda > w_{\max}$ yields the upper bound in~\eqref{eq:sandwich}.
+
+For the lower bound, the function $\phi(t) := (2\lambda - t)^{-1}$ is strictly convex on $[0, 2\lambda)$ ($\phi''(t) = 2(2\lambda - t)^{-3} > 0$). Applying Jensen's inequality with probability weights $p_j := w_j^2 / S_2$ (whose mean is $\sum_{j=1}^k p_j w_j = S_3 / S_2 = \bar{w} \le w_{\max} < 2\lambda$) yields
+\[
+  2\lambda - S_1 = S_2 \sum_{j=1}^k p_j \phi(w_j) \ge S_2 \phi(\bar{w}) = \frac{S_2}{2\lambda - \bar{w}}
+  \implies (2\lambda - S_1)(2\lambda - \bar{w}) \ge S_2,
+\]
+and solving for $2\lambda > \bar{w}$ gives the lower bound in~\eqref{eq:sandwich}.
+
+When all $m$ nonzero weights equal $c > 0$, $\bar{w} = w_{\max} = c$, $S_1 = m c$, and $S_2 = m c^2$, so $(S_1 - c)^2 + 4 S_2 = c^2((m-1)^2 + 4m) = c^2(m+1)^2$, collapsing both bounds to $\frac{m+1}{2}c$. For $w = (M, 1, \dots, 1)$ as $M \to \infty$, $S_1 = M + k - 1$, $S_2 = M^2 + k - 1$, $w_{\max} = M$, and $\bar{w} = M - (k-1)M^{-1} + O(M^{-2})$; substituting into both sides of~\eqref{eq:sandwich} gives $\sqrt{(S_1 - w_{\max})^2 + 4 S_2} = 2M + O(M^{-1})$ and $\sqrt{(S_1 - \bar{w})^2 + 4 S_2} = 2M + O(M^{-1})$, yielding $M + \frac{k-1}{4} + O(M^{-1})$ on both sides. At $k=2$,~\eqref{eq:secular} reduces to $4\lambda^2 - 4(w_1+w_2)\lambda + 3 w_1 w_2 = 0$, whose larger root is $\frac{1}{2}(w_1 + w_2 + \sqrt{w_1^2 - w_1 w_2 + w_2^2})$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:socp-body}: Exact Nonlinear Star Monogamy and Rotated-SOCP Duality}
+\label{sec:socp-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:socp-body}]
+\textbf{(i) $\iff$ (ii).} The set $\mathcal{M}_k \subset [0,1]^k$ is compact and convex (being the continuous linear image of the compact convex set $\mathcal{D}((\mathbb{C}^2)^{\otimes(k+1)})$), so $\mathcal{C}_k := \mathcal{M}_k - \mathbb{R}_{\ge 0}^k$ is closed and convex, and $\mathcal{M}_k^\downarrow = \mathcal{C}_k \cap \mathbb{R}_{\ge 0}^k$. For any $x \in \mathbb{R}_{\ge 0}^k$, we have $x \in \mathcal{M}_k^\downarrow \iff x \in \mathcal{C}_k$. By the Hahn--Banach separating hyperplane theorem~\cite{BoydVandenberghe2004}, $x \in \mathcal{C}_k$ if and only if $\langle w, x \rangle \le \sup_{z \in \mathcal{C}_k} \langle w, z \rangle$ for every $w \in \mathbb{R}^k$. Whenever $w \notin \mathbb{R}_{\ge 0}^k$, the recession cone $-\mathbb{R}_{\ge 0}^k$ of $\mathcal{C}_k$ makes $\sup_{z \in \mathcal{C}_k} \langle w, z \rangle = +\infty$, so the inequality holds vacuously; hence it suffices to test $w \in \mathbb{R}_{\ge 0}^k$. For $w \in \mathbb{R}_{\ge 0}^k$, $\sup_{z\in\mathcal{C}_k} \langle w, z \rangle = \max_{y\in\mathcal{M}_k} \langle w, y \rangle = \lambda_{\max}(H_{\QMC}(K_{1,k}, w)) = \lambda^*(w)$ by Theorem~\ref{thm:weighted-star}(a).
+
+\textbf{(ii) $\iff$ (iv).} Fix any $w \in \mathbb{R}_{\ge 0}^k$. By the arrowhead Schur complement~\eqref{eq:arrowhead}, $2\lambda\Id_{k+1} - L(K_{1,k}, w) \succeq 0$ if and only if there exist slack variables $s_1, \dots, s_k \ge 0$ such that
+\begin{equation}
+  \label{eq:primal-socp-star}
+  \lambda^*(w) = \min_{\lambda,\, s_1,\dots,s_k \ge 0} \lambda
+  \quad\text{s.t.}\quad
+  2\lambda - \sum_{j=1}^k w_j - \sum_{j=1}^k s_j \ge 0,\quad
+  \begin{pmatrix} s_j & w_j \\ w_j & 2\lambda - w_j \end{pmatrix} \succeq 0\ \ (j=1,\dots,k).
+\end{equation}
+This conic program is strictly feasible (Slater's condition holds at $\lambda = k + S_1 + 1$ and $s_j = w_j + 1$ for $j=1,\dots,k$, where $2\lambda - S_1 - \sum_{j=1}^k s_j = k + 2 > 0$, $2\lambda - w_j > w_j + 2 > 0$, and $s_j(2\lambda - w_j) - w_j^2 > (w_j + 1)(w_j + 2) - w_j^2 = 3w_j + 2 > 0$). Associating a dual scalar $\mu \ge 0$ to $2\lambda - \sum w_j - \sum s_j \ge 0$ and dual $2\times 2$ PSD matrices $Z_j = \bigl(\begin{smallmatrix} a_j & -b_j \\ -b_j & c_j \end{smallmatrix}\bigr) \succeq 0$ ($a_j, c_j \ge 0$, $b_j^2 \le a_j c_j$) to the $k$ block constraints, the Lagrangian is
+\begin{align*}
+  \mathcal{L}(\lambda, s; \mu, Z)
+  &= \lambda - \mu\Bigl(2\lambda - \sum_{j=1}^k w_j - \sum_{j=1}^k s_j\Bigr)
+    - \sum_{j=1}^k \bigl(a_j s_j - 2 b_j w_j + c_j(2\lambda - w_j)\bigr)\\
+  &= \lambda\Bigl(1 - 2\mu - 2\sum_{j=1}^k c_j\Bigr) + \sum_{j=1}^k s_j(\mu - a_j)
+    + \sum_{j=1}^k w_j(\mu + c_j + 2 b_j).
+\end{align*}
+By strong conic duality~\cite{BoydVandenberghe2004}, finiteness of $\inf_{\lambda, s\ge 0}\mathcal{L}$ requires $1 - 2\mu - 2\sum_j c_j \ge 0$ (i.e.\ $\mu + \sum_j c_j \le \frac{1}{2}$) and $a_j \le \mu$ for all $j$. Since increasing $a_j$ to $\mu$ and taking $b_j \ge 0$ only relaxes $b_j^2 \le a_j c_j$ while increasing $\mu + c_j + 2b_j$, we obtain the exact dual identity
+\begin{equation}
+  \label{eq:star-dual-exact}
+  \lambda^*(w) = \max\Bigl\{\sum_{j=1}^k w_j (\mu + c_j + 2 b_j) : \mu, c_j, b_j \ge 0,\ \mu + \sum_{j=1}^k c_j \le \frac{1}{2},\ b_j^2 \le \mu c_j\Bigr\}.
+\end{equation}
+Let $\mathcal{K}_k \subset \mathbb{R}_{\ge 0}^k$ denote the compact convex set of vectors $x \in \mathbb{R}_{\ge 0}^k$ satisfying~\eqref{eq:rotated-socp}. Then~\eqref{eq:star-dual-exact} states precisely that $\max_{x\in\mathcal{K}_k} \langle w, x \rangle = \lambda^*(w)$ for every $w \in \mathbb{R}_{\ge 0}^k$. Since both $\mathcal{K}_k$ and $\mathcal{M}_k^\downarrow$ are compact, convex, and downward-closed in $\mathbb{R}_{\ge 0}^k$ with identical support function on $\mathbb{R}_{\ge 0}^k$, we conclude $\mathcal{K}_k = \mathcal{M}_k^\downarrow$, proving (ii) $\iff$ (iv).
+
+\textbf{(iv) $\iff$ (iii).} Given $(\mu, c, b)$ satisfying~\eqref{eq:rotated-socp}, set $t := \sqrt{\mu} \ge 0$ and $r_j := \sqrt{c_j} \ge 0$. Then $b_j \le \sqrt{\mu c_j} = t r_j$, so
+\[
+  x_j \le \mu + c_j + 2 b_j \le (t + r_j)^2 \implies \sqrt{x_j} \le t + r_j \implies r_j \ge (\sqrt{x_j} - t)_+.
+\]
+Squaring and summing yields $t^2 + \sum_{j=1}^k (\sqrt{x_j} - t)_+^2 \le t^2 + \sum_{j=1}^k r_j^2 = \mu + \sum_{j=1}^k c_j \le \frac{1}{2}$, hence $\Phi_{\mathrm{star}}(x) \le \frac{1}{2}$. Conversely, if $t \ge 0$ achieves $t^2 + \sum_{j=1}^k (\sqrt{x_j} - t)_+^2 \le \frac{1}{2}$, setting $\mu := t^2$, $c_j := (\sqrt{x_j} - t)_+^2$, and $b_j := t(\sqrt{x_j} - t)_+$ satisfies $\mu + \sum c_j \le \frac{1}{2}$, $b_j^2 = \mu c_j$, and $\mu + c_j + 2 b_j = (t + (\sqrt{x_j} - t)_+)^2 = \max(\sqrt{x_j}, t)^2 \ge x_j$, proving~\eqref{eq:rotated-socp}.
+
+\textbf{Part (a).} Write $y_j := \sqrt{x_j}$ sorted $y_1 \ge \dots \ge y_k \ge 0$ and $h(t) := t^2 + \sum_{j=1}^k (y_j - t)_+^2$ for $t \ge 0$. Clearly $h$ is $C^1$ and strictly convex ($h'(t) = 2t - 2\sum_{j=1}^k (y_j - t)_+$ is continuous and strictly increasing with $h'(0) = -2\sum y_j \le 0$ and $\lim_{t\to\infty} h'(t) = +\infty$). If $x = 0$, $t^* = 0$ and $\Phi_{\mathrm{star}}(0) = 0$. If $x \neq 0$, then $h'(0) < 0$, so $h$ has a unique global minimizer $t^* > 0$ satisfying
+\[
+  t^* = \sum_{j:\, y_j > t^*} (y_j - t^*).
+\]
+Let $m := |\{j : y_j > t^*\}| \in \{1,\dots,k\}$. Then $t^* = \frac{1}{m+1}\sum_{j=1}^m y_j$, with $y_m > t^* \ge y_{m+1}$ (setting $y_{k+1} := 0$). For each $r \in \{1,\dots,k\}$, set $A_r := \frac{1}{r+1}\sum_{j=1}^r y_j$ and observe the identity $A_{r+1} - A_r = \frac{y_{r+1} - A_r}{r+2}$. Whenever $y_r \le A_r$ for some $r$, monotonicity $y_{r+1} \le y_r \le A_r$ gives $A_{r+1} \le A_r$ and $(r+2)A_{r+1} = (r+1)A_r + y_{r+1} \ge (r+2)y_{r+1}$, i.e.\ $y_{r+1} \le A_{r+1}$. By upward induction, the set $\{r : y_r \le A_r\}$ is an upper interval: it contains all $r > m$ (since $y_{m+1} \le A_m \implies y_{m+1} \le A_{m+1}$) and cannot contain any $r \le m$ (otherwise upward induction would force $y_m \le A_m = t^*$, contradicting $y_m > t^*$). Hence $y_r > A_r$ holds precisely for $1 \le r \le m$, so $m = \max\{r : y_r > A_r\}$ uniquely identifies the active prefix, and evaluating $h(t^*)$ gives
+\[
+  \Phi_{\mathrm{star}}(x) = (t^*)^2 + \sum_{j=1}^m (y_j - t^*)^2
+  = \sum_{j=1}^m y_j^2 - 2 t^*\sum_{j=1}^m y_j + (m+1)(t^*)^2
+  = \sum_{j=1}^m x_j - \frac{1}{m+1}\Bigl(\sum_{j=1}^m \sqrt{x_j}\Bigr)^2,
+\]
+proving~\eqref{eq:phi-star-closed}. At $k = 2$ ($y_1 \ge y_2 \ge 0$), $m = 2 \iff y_2 > \frac{1}{3}(y_1 + y_2) \iff y_2 > \frac{1}{2} y_1 \iff x_2 > \frac{1}{4} x_1$, where $\Phi_{\mathrm{star}}(x) = x_1 + x_2 - \frac{1}{3}(x_1 + x_2 + 2\sqrt{x_1 x_2}) = \frac{2}{3}(x_1 + x_2 - \sqrt{x_1 x_2}) \le \frac{1}{2} \iff x_1 + x_2 - \sqrt{x_1 x_2} \le \frac{3}{4}$; for $x_2 \le \frac{1}{4}x_1$, $m = 1$ and $\Phi_{\mathrm{star}}(x) = x_1 - \frac{1}{2}x_1 = \frac{1}{2}x_1 \le \frac{1}{2} \iff x_1 \le 1$.
+
+\textbf{Part (b).} If $\Phi_{\mathrm{star}}(x) = \frac{1}{2}$ with active set $\{1,\dots,k\}$, then $t^* = \frac{1}{k+1}\sum_{j=1}^k \sqrt{x_j} > 0$ satisfies $u_j := \frac{\sqrt{x_j}}{t^*} - 1 > 0$ for all $j$, with $\sum_{j=1}^k u_j = \frac{1}{t^*}\sum_{j=1}^k \sqrt{x_j} - k = (k+1) - k = 1$. Moreover,
+\[
+  \frac{1}{2} = \Phi_{\mathrm{star}}(x) = (t^*)^2\Bigl(1 + \sum_{j=1}^k u_j^2\Bigr)
+  \implies (t^*)^2 = \frac{1}{2\bigl(1 + \sum_{m=1}^k u_m^2\bigr)},
+\]
+whence $x_j = (t^*)^2 (1 + u_j)^2 = \frac{(1+u_j)^2}{2(1+\sum_{m=1}^k u_m^2)}$, proving~\eqref{eq:pareto-param}. Direct evaluation of $P^-_{0j} = \frac{1}{2}(|0\rangle - |j\rangle)(\langle 0| - \langle j|)$ on $|\psi(u)\rangle$ in~\eqref{eq:pareto-state} gives $\langle\psi(u)|P^-_{0j}|\psi(u)\rangle = \frac{1}{2}\frac{(1 - (-u_j))^2}{1 + \sum_m u_m^2} = x_j(u)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:separation}: Exact Worst-Case Separation Constants}
+\label{sec:sep-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:separation}]
+Fix $k \ge 1$ and sort $w_1 \ge w_2 \ge \dots \ge w_k > 0$.
+
+\textbf{Part (a).} For any $x \in [0,1]^k$ satisfying $\sum_{j=1}^k x_j \le \frac{k+1}{2}$, the maximum of $\sum_{j=1}^k w_j x_j$ is attained greedily by setting $x_j = 1$ for $1 \le j \le \lfloor(k+1)/2\rfloor$, $x_{(k+2)/2} = \frac{1}{2}$ if $k$ is even, and $x_j = 0$ otherwise. Letting $r := \lfloor(k+1)/2\rfloor$, we compare $\LP_{\mathrm{star}}(K_{1,k}, w)$ against the trivial lower bound $\lambda^*(w) > \frac{1}{2} S_1$ (indeed, from~\eqref{eq:secular}, $2\lambda^*(w) = S_1 + \sum_{j=1}^k \frac{w_j^2}{2\lambda^*(w) - w_j} > S_1$, and for $k=1$, $\lambda^*(w_1) = w_1 = \LP_{\mathrm{star}}$):
+\[
+  \LP_{\mathrm{star}}(K_{1,k}, w) \le \sum_{j=1}^k w_j = S_1 < 2\lambda^*(w)
+  \implies \frac{\LP_{\mathrm{star}}(K_{1,k}, w)}{\lambda^*(w)} < 2.
+\]
+To prove sharpness, take odd $k = 2m - 1$ ($m \ge 1$) with $w_1 = \dots = w_m = 1$ and $w_{m+1} = \dots = w_{2m-1} = \varepsilon > 0$. Since $\frac{k+1}{2} = m$, the greedy LP solution puts $x_1 = \dots = x_m = 1$ and $x_{m+1} = \dots = x_{2m-1} = 0$, giving $\LP_{\mathrm{star}} = m$. By continuity of the largest eigenvalue of $\frac{1}{2}L(K_{1,2m-1}, w)$ as $\varepsilon \to 0^+$, $\lim_{\varepsilon\to 0^+} \lambda^*(w) = \lambda^*(\mathbf{1}_m) = \frac{m+1}{2}$. Hence $\lim_{\varepsilon\to 0^+} \LP_{\mathrm{star}} / \lambda^*(w) = \frac{2m}{m+1} \xrightarrow{m\to\infty} 2$, proving~\eqref{eq:sep-naive}.
+
+\textbf{Part (b).} First we prove $\LP_{\mathrm{all\text{-}sub}}(K_{1,k}, w) = \frac{1}{2}(S_1 + w_1) = w_1 + \frac{1}{2}\sum_{j=2}^k w_j$. For primal feasibility, the vector $\hat{x} = (1, \frac{1}{2}, \dots, \frac{1}{2})$ satisfies $\sum_{j\in S} \hat{x}_j \le 1 + \frac{|S|-1}{2} = \frac{|S|+1}{2}$ for every nonempty $S \subseteq \{1,\dots,k\}$, achieving objective $w_1 + \frac{1}{2}\sum_{j=2}^k w_j$. For the matching upper bound, write by Abel summation (setting $w_{k+1} := 0$)
+\[
+  \sum_{j=1}^k w_j x_j = \sum_{r=1}^k (w_r - w_{r+1}) \sum_{j=1}^r x_j.
+\]
+Since $w_r - w_{r+1} \ge 0$ and the prefix constraint $S = \{1,\dots,r\}$ enforces $\sum_{j=1}^r x_j \le \frac{r+1}{2}$,
+\[
+  \sum_{j=1}^k w_j x_j \le \sum_{r=1}^k (w_r - w_{r+1})\frac{r+1}{2}
+  = w_1 + \frac{1}{2}\sum_{r=2}^k w_r = \frac{S_1 + w_1}{2}.
+\]
+
+Next, we prove the global upper bound $\frac{S_1 + w_1}{2\lambda^*(w)} \le 4 - 2\sqrt{2}$ for every $w_1 \ge \dots \ge w_k > 0$. Keeping only the single $j = 1$ term in the secular equation~\eqref{eq:secular} yields
+\[
+  2\lambda^*(w) - S_1 = \sum_{j=1}^k \frac{w_j^2}{2\lambda^*(w) - w_j} \ge \frac{w_1^2}{2\lambda^*(w) - w_1}
+  \implies (2\lambda^*(w) - S_1)(2\lambda^*(w) - w_1) \ge w_1^2.
+\]
+Solving this quadratic for $2\lambda^*(w) > w_1$ gives the clean lower bound
+\begin{equation}
+  \label{eq:single-term-lb}
+  \lambda^*(w) \ge \frac{S_1 + w_1 + \sqrt{(S_1 - w_1)^2 + 4 w_1^2}}{4}.
+\end{equation}
+Setting $t := (S_1 - w_1)/w_1 = \sum_{j=2}^k (w_j / w_1) \ge 0$, dividing $\frac{1}{2}(S_1 + w_1) = \frac{w_1}{2}(2 + t)$ by~\eqref{eq:single-term-lb} yields
+\[
+  \frac{\LP_{\mathrm{all\text{-}sub}}(K_{1,k}, w)}{\lambda^*(w)}
+  \le \frac{2(2 + t)}{2 + t + \sqrt{t^2 + 4}}
+  = \frac{2}{1 + \frac{\sqrt{t^2 + 4}}{t + 2}}.
+\]
+Because $2(t^2 + 4) - (t + 2)^2 = (t - 2)^2 \ge 0$ for all $t \ge 0$, we have $\frac{\sqrt{t^2 + 4}}{t + 2} \ge \frac{1}{\sqrt{2}}$ (with equality uniquely at $t = 2$), whence
+\[
+  \frac{\LP_{\mathrm{all\text{-}sub}}(K_{1,k}, w)}{\lambda^*(w)}
+  \le \frac{2}{1 + 1/\sqrt{2}} = 2(2 - \sqrt{2}) = 4 - 2\sqrt{2}.
+\]
+
+Finally, to prove asymptotic sharpness, take $k \ge 3$ and $w = (1, \alpha, \dots, \alpha)$ with $\alpha := \frac{2}{k-1} \in (0, 1]$, so $w_{\max} = 1$, $S_1 = 3$, and $\LP_{\mathrm{all\text{-}sub}}(K_{1,k}, w) = \frac{3 + 1}{2} = 2$. The secular equation~\eqref{eq:secular} reduces to the quadratic
+\[
+  \frac{1}{2\lambda - 1} + \frac{2}{2\lambda - \alpha} = 1
+  \iff 4\lambda^2 - 2(4 + \alpha)\lambda + 2(1 + \alpha) = 0,
+\]
+whose larger root is $\lambda^*(w) = \frac{1}{4}\bigl(4 + \alpha + \sqrt{8 + \alpha^2}\bigr) \xrightarrow{k\to\infty} \frac{4 + 2\sqrt{2}}{4} = 1 + \frac{\sqrt{2}}{2}$. Therefore
+\[
+  \lim_{k\to\infty} \frac{\LP_{\mathrm{all\text{-}sub}}(K_{1,k}, w)}{\lambda^*(w)}
+  = \frac{2}{1 + \sqrt{2}/2} = 4 - 2\sqrt{2},
+\]
+establishing~\eqref{eq:sep-sub}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:global-socp}: Global Star-SOCP Duality and Exact Graph Families}
+\label{sec:global-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global-socp}]
+\textbf{Part (a).} By Theorem~\ref{thm:socp-body}, the local constraint $x_{\delta(v)} \in \mathcal{M}_{\degG(v)}^\downarrow$ at vertex $v$ introduces $1 + 2\degG(v)$ auxiliary variables $(\mu_v, \{c_{v,e}, b_{v,e}\}_{e\in\delta(v)})$ and $\degG(v)$ three-dimensional rotated second-order cones $b_{v,e}^2 \le \mu_v c_{v,e}$. Summing over $v \in V$ using $\sum_v \degG(v) = 2|E|$ gives $|E| + |V| + 4|E| = |V| + 5|E|$ scalar variables and $2|E|$ rotated second-order cones.
+
+For the hierarchy~\eqref{eq:hierarchy}, any quantum state $\rho \in \mathcal{D}((\mathbb{C}^2)^{\otimes |V|})$ induces $x_e := \Tr(\rho P^-_e) \in [0,1]$ whose star marginals satisfy $x_{\delta(v)} \in \mathcal{M}_{\degG(v)} \subseteq \mathcal{M}_{\degG(v)}^\downarrow$ for every $v \in V$, giving $\OPT_{\QMC} \le \SOCP_{\mathrm{star}}$. For any $x_{\delta(v)} \in \mathcal{M}_{\degG(v)}^\downarrow$ and any nonempty $S \subseteq \delta(v)$, applying Theorem~\ref{thm:socp-body}(ii) with $w_e = \mathbf{1}_{e\in S}$ gives $\sum_{e\in S} x_e \le \lambda^*(\mathbf{1}_{|S|}) = \frac{|S|+1}{2}$, proving $\SOCP_{\mathrm{star}} \le \LP_{\mathrm{all\text{-}sub}} \le \LP_{\mathrm{star}}$.
+
+To prove the Anderson star-splitting duality~\eqref{eq:anderson-dual}, note that $\SOCP_{\mathrm{star}}(G, w)$ maximizes $\sum_{e\in E} w_e x_e$ over $x \in \mathbb{R}_{\ge 0}^E$ subject to $x_{\delta(v)} \in \mathcal{M}_{\degG(v)}^\downarrow$ for all $v \in V$. Introduce copies $y^{(v)} \in \mathcal{M}_{\degG(v)}^\downarrow$ at each vertex $v$ linked by the linear inequalities $x_e \le y^{(u)}_e$ and $x_e \le y^{(v)}_e$ for each edge $e = \{u,v\} \in E$ (which is equivalent because $\mathcal{M}_{\degG(v)}^\downarrow$ is downward-closed and $w_e \ge 0$). Assuming without loss of generality $E \neq \emptyset$ so $\Delta := \max_v \degG(v) \ge 1$, Slater's condition holds strictly at $x_e = \frac{1}{8\Delta}$, $y^{(v)}_e = \frac{1}{4\Delta}$ (certified in~\eqref{eq:rotated-socp} by strictly positive $\mu_v = \frac{1}{8}$, $c_{v,e} = \frac{1}{4\Delta}$, $b_{v,e} = \frac{1}{16\Delta}$, giving $\mu_v + \sum_{e\in\delta(v)} c_{v,e} \le \frac{3}{8} < \frac{1}{2}$, $b_{v,e}^2 = \frac{1}{256\Delta^2} < \frac{1}{32\Delta} = \mu_v c_{v,e}$, and $y^{(v)}_e < \mu_v + c_{v,e} + 2 b_{v,e}$). Associating Lagrange multipliers $w^{(u)}_{uv}, w^{(v)}_{uv} \ge 0$ to $x_{uv} \le y^{(u)}_{uv}$ and $x_{uv} \le y^{(v)}_{uv}$, the Lagrangian is
+\[
+  \sum_{\{u,v\}\in E} x_{uv}\bigl(w_{uv} - w^{(u)}_{uv} - w^{(v)}_{uv}\bigr)
+  + \sum_{v \in V} \sum_{e\in\delta(v)} w^{(v)}_e y^{(v)}_e.
+\]
+Maximizing over $x_{uv} \ge 0$ enforces $w^{(u)}_{uv} + w^{(v)}_{uv} \ge w_{uv}$, and maximizing over $y^{(v)} \in \mathcal{M}_{\degG(v)}^\downarrow$ yields $\sum_{v\in V} \lambda^*(w^{(v)})$ by Theorem~\ref{thm:socp-body}(ii). Strong conic duality yields~\eqref{eq:anderson-dual}.
+
+\textbf{Part (b).}
+(i) On a disjoint union of weighted stars, both $\OPT_{\QMC}$ and $\SOCP_{\mathrm{star}}$ decompose additively across components, and Theorem~\ref{thm:weighted-star}(a) gives exact equality on each star.
+
+(ii) Let $G = K_{a,b}$ with bipartition $V = A \sqcup B$, $|A| = a \le b = |B|$, and unit weights. In the dual~\eqref{eq:anderson-dual}, assign full weight $w^{(u)}_{uv} = 1$, $w^{(v)}_{uv} = 0$ to the hubs $u \in A$ for every edge $\{u,v\} \in A \times B$. Each $u \in A$ sees a unit-weight $b$-star of eigenvalue $\lambda^*(\mathbf{1}_b) = \frac{b+1}{2}$, so $\SOCP_{\mathrm{star}}(K_{a,b}, \mathbf{1}) \le a \cdot \frac{b+1}{2} = \frac{a(b+1)}{2}$. Conversely, coupling all spins in $A$ symmetrically to $S_A = \frac{a}{2}$, all spins in $B$ symmetrically to $S_B = \frac{b}{2}$, and coupling $(S_A, S_B)$ to minimum total spin $S_{\mathrm{tot}} = \frac{b-a}{2}$ yields an exact eigenstate of $H_{\QMC}(K_{a,b}, \mathbf{1}) = \frac{ab}{4}\Id - \vec{S}_A \cdot \vec{S}_B$ with eigenvalue
+\[
+  \frac{ab}{4} - \frac{1}{2}\Bigl(\frac{b-a}{2}\frac{b-a+2}{2} - \frac{a}{2}\frac{a+2}{2} - \frac{b}{2}\frac{b+2}{2}\Bigr)
+  = \frac{a(b+1)}{2},
+\]
+proving $\OPT_{\QMC}(K_{a,b}, \mathbf{1}) = \SOCP_{\mathrm{star}}(K_{a,b}, \mathbf{1}) = \frac{a(b+1)}{2}$.
+
+(iii) Consider the weighted balanced double star $D_{m,m}(w_A, w_b, w_B)$ ($m \ge 1$, $w_A, w_b, w_B > 0$), with hub $u$ adjacent to leaf set $A$ ($|A|=m$, weight $w_A$), hub $v$ adjacent to leaf set $B$ ($|B|=m$, weight $w_B$), and bridge $\{u,v\}$ of weight $w_b$. (Setting $m=1$ recovers the arbitrarily weighted $4$-vertex path $P_4(w_1, w_2, w_3)$ with $w_A = w_1, w_b = w_2, w_B = w_3$; note that on the $S_{\mathrm{tot}}=0$ singlet block below, $\sum_{i\in A} P^-_{ui}$ and $\sum_{j\in B} P^-_{vj}$ act identically, explaining why $\OPT_{\QMC}(P_4(w_1,w_2,w_3))$ depends on $(w_1,w_3)$ only through $w_1 + w_3$.)
+
+For the upper bound, set $W := w_A + w_B$, $\beta := w_b / W$, and choose the dual bridge split $\alpha^* := w_A / W \in (0,1)$ in~\eqref{eq:anderson-dual}, assigning full leaf weights to their respective hubs. Then hub~$u$ sees a star with weights $(w_A, \dots, w_A, \alpha^* w_b) = w_A \cdot (1, \dots, 1, \beta)$ and hub~$v$ sees $w_B \cdot (1, \dots, 1, \beta)$. By positive homogeneity of $\lambda^*$,
+\[
+  \SOCP_{\mathrm{star}}\bigl(D_{m,m}(w_A, w_b, w_B)\bigr)
+  \le (w_A + w_B)\,\lambda^*\bigl(\underbrace{1,\dots,1}_{m},\, \beta\bigr).
+\]
+The secular equation $\frac{m}{2\lambda - 1} + \frac{\beta}{2\lambda - \beta} = 1$ expands to $4\lambda^2 - 2(m + 1 + 2\beta)\lambda + (m+2)\beta = 0$, whose larger root is
+\[
+  \lambda^*\bigl(1,\dots,1,\beta\bigr)
+  = \frac{m + 1 + 2\beta + \sqrt{(m+1)^2 - 4\beta + 4\beta^2}}{4},
+\]
+establishing the upper bound in~\eqref{eq:dmm-exact}.
+
+For the matching lower bound, restrict $H_{\QMC}(D_{m,m})$ to the $S_{\mathrm{tot}} = 0$ singlet subspace inside the $\mathrm{SU}(2)$-invariant sector where the $m$ leaves in $A$ carry maximal spin $S_A = \frac{m}{2}$ and the $m$ leaves in $B$ carry maximal spin $S_B = \frac{m}{2}$. Coupling $(S_A, S_u)$ yields total spin $J_1 \in \{\frac{m-1}{2}, \frac{m+1}{2}\}$ and coupling $(S_B, S_v)$ yields $J_2 \in \{\frac{m-1}{2}, \frac{m+1}{2}\}$; forming $S_{\mathrm{tot}} = 0$ requires $J_1 = J_2$, so this invariant subspace $\mathcal{V}_0$ is exactly $2$-dimensional, spanned by two orthonormal states:
+\begin{itemize}[leftmargin=*]
+  \item $|e_-\rangle$ ($J_1 = J_2 = \frac{m-1}{2}$ coupled to $S_{\mathrm{tot}} = 0$), on which $\sum_{i\in A} P^-_{ui} = \frac{m+1}{2}$ and $\sum_{j\in B} P^-_{vj} = \frac{m+1}{2}$;
+  \item $|e_+\rangle$ ($J_1 = J_2 = \frac{m+1}{2}$ coupled to $S_{\mathrm{tot}} = 0$), on which $\sum_{i\in A} P^-_{ui} = 0$ and $\sum_{j\in B} P^-_{vj} = 0$.
+\end{itemize}
+Moreover, the bridge projector $P^-_{uv}$ restricted to $\mathcal{V}_0$ is a rank-$1$ projector $|s_{uv}\rangle\langle s_{uv}|$, where $|s_{uv}\rangle := |\psi^-\rangle_{uv} \otimes |S_{AB} = 0\rangle$ pairs $(u,v)$ into a singlet and couples $S_A = S_B = \frac{m}{2}$ into a singlet. Because the reduced state of qubit~$u$ in $|s_{uv}\rangle$ is maximally mixed ($\rho_u = \frac{1}{2}\Id$), every leaf $i \in A$ satisfies $\langle s_{uv}|P^-_{ui}|s_{uv}\rangle = \frac{1}{4}$, hence $\langle s_{uv}|\sum_{i\in A} P^-_{ui}|s_{uv}\rangle = \frac{m}{4}$. Expanding $|s_{uv}\rangle = \gamma_- |e_-\rangle + \gamma_+ |e_+\rangle$ with $|\gamma_-|^2 + |\gamma_+|^2 = 1$ (choosing phases so $\gamma_-, \gamma_+ \ge 0$) gives
+\[
+  \frac{m}{4} = \Bigl\langle s_{uv} \Big|\sum_{i\in A} P^-_{ui}\Big| s_{uv}\Bigr\rangle = \gamma_-^2 \cdot \frac{m+1}{2} + \gamma_+^2 \cdot 0
+  \implies \gamma_-^2 = \frac{m}{2(m+1)},\quad \gamma_+^2 = \frac{m+2}{2(m+1)}.
+\]
+Thus $H_{\QMC}(D_{m,m})|_{\mathcal{V}_0}$ has the exact $2\times 2$ matrix
+\[
+  M = \begin{pmatrix} \frac{m+1}{2} W + \frac{m}{2(m+1)} w_b & \frac{\sqrt{m(m+2)}}{2(m+1)} w_b \\[4pt] \frac{\sqrt{m(m+2)}}{2(m+1)} w_b & \frac{m+2}{2(m+1)} w_b \end{pmatrix}.
+\]
+Its trace and determinant are $\Tr(M) = \frac{m+1}{2}W + w_b$ and $\det(M) = \frac{m+2}{4} W w_b$, so its larger eigenvalue is
+\begin{align*}
+  \lambda_{\max}(M)
+  &= \frac{\frac{m+1}{2} W + w_b + \sqrt{\bigl(\frac{m+1}{2}W + w_b\bigr)^2 - (m+2) W w_b}}{2}\\
+  &= W\,\frac{m + 1 + 2\beta + \sqrt{(m+1)^2 - 4\beta + 4\beta^2}}{4},
+\end{align*}
+matching the dual Star-SOCP upper bound identically and proving~\eqref{eq:dmm-exact} (and~\eqref{eq:p4-exact} at $m=1$). At unit weights ($W=2, w_b=1, \beta=\frac{1}{2}$),~\eqref{eq:dmm-exact} simplifies to $\frac{m+2+\sqrt{m^2+2m}}{2}$. On $D_{2,2}$ ($m=2$), $\OPT_{\QMC} = \SOCP_{\mathrm{star}} = 2 + \sqrt{2}$, while $\LP_{\mathrm{star}} = 4$ (assigning $x=1$ to all $4$ leaves and $x=0$ to the bridge) and $\LP_{\mathrm{all\text{-}sub}} = 3.5$ (each hub's $2$-leaf subset is capped at $\frac{3}{2}$, leaving $\frac{1}{2}$ for the bridge).
+
+\textbf{Part (c).} On any weighted triangle $K_3(a,b,c)$ ($n=3$), the three-qubit Hilbert space decomposes into $S_{\mathrm{tot}}=\frac{3}{2}$ (where $H_{\QMC}=0$) and two copies of $S_{\mathrm{tot}}=\frac{1}{2}$ (where $H_{\QMC}$ acts identically as the $2\times 2$ restriction of $\frac{1}{2}L(K_3, (a,b,c))$ orthogonal to $\mathbf{1}$). Since $\Tr(\frac{1}{2}L) = a+b+c$ and the product of the two nonzero eigenvalues of $\frac{1}{2}L$ is $\frac{3}{4}(ab+bc+ca)$, the maximum eigenvalue is $\lambda_\triangle(a,b,c) = \frac{1}{2}(a+b+c+\sqrt{a^2+b^2+c^2-ab-bc-ca})$. For any splitting $w_e = w^{(u)}_e + w^{(v)}_e + \sum_{T\ni e} w^{(T)}_e$, Weyl's inequality guarantees $\OPT_{\QMC}(G,w) \le \sum_v \lambda^*(w^{(v)}) + \sum_T \lambda_\triangle(w^{(T)})$. On $K_3(a,b,c)$, placing full weight on the single triangle is exact; on $K_4(\mathbf{1})$, splitting each of the $6$ edges as $\frac{1}{2} + \frac{1}{2}$ across the two triangles containing it yields $4 \cdot \lambda_\triangle(\frac{1}{2},\frac{1}{2},\frac{1}{2}) = 4 \cdot \frac{3}{4} = 3 = \OPT_{\QMC}(K_4, \mathbf{1})$ (attained by the product of two disjoint singlets $|\psi^-\rangle_{12}|\psi^-\rangle_{34}$).
+
+For the open even-$N$ Majumdar--Ghosh chain ($N = 2p \ge 4$, nearest-neighbor edges $(i,i+1)$ of weight $1$ for $0 \le i \le N-2$, next-nearest-neighbor edges $(i,i+2)$ of weight $\frac{1}{2}$ for $0 \le i \le N-3$), decompose the Hamiltonian into the $N - 2$ consecutive triangles $T_i = \{i, i+1, i+2\}$ ($0 \le i \le N-3$): assign each next-nearest-neighbor edge weight $\frac{1}{2}$ to its unique triangle $T_i$, split each interior nearest-neighbor edge ($1 \le i \le N-3$) equally as $\frac{1}{2} + \frac{1}{2}$ across $T_{i-1}$ and $T_i$, and assign full weight $1$ to the two boundary edges $(0,1)$ in $T_0$ and $(N-2,N-1)$ in $T_{N-3}$. Then $T_0$ and $T_{N-3}$ carry weights $(1,\frac{1}{2},\frac{1}{2})$ with $\lambda_\triangle(1,\frac{1}{2},\frac{1}{2}) = \frac{1}{2}(2 + \sqrt{\frac{1}{4}}) = \frac{5}{4}$, while the $N - 4$ interior triangles carry weights $(\frac{1}{2},\frac{1}{2},\frac{1}{2})$ with $\lambda_\triangle(\frac{1}{2},\frac{1}{2},\frac{1}{2}) = \frac{3}{4}$, yielding the dual upper bound
+\[
+  \SOCP_{\mathrm{star}+\triangle} \le 2\cdot\frac{5}{4} + (N - 4)\cdot\frac{3}{4} = \frac{3N - 2}{4}.
+\]
+Conversely, the dimer-product Majumdar--Ghosh state~\cite{MG1969} $|\Psi_{\mathrm{MG}}\rangle := \bigotimes_{r=0}^{p-1} |\psi^-\rangle_{2r,\,2r+1}$ achieves $\langle P^-_{2r,2r+1}\rangle = 1$ on all $p$ dimer edges and $\langle P^-_e \rangle = \frac{1}{4}$ on all remaining edges (since qubits in distinct pure singlets have two-qubit reduced state $\frac{1}{4}\Id$): $p - 1$ non-dimer nearest-neighbor edges of weight $1$ and $2p - 2$ next-nearest-neighbor edges of weight $\frac{1}{2}$, giving $\langle\Psi_{\mathrm{MG}}|H_{\QMC}|\Psi_{\mathrm{MG}}\rangle = p + \frac{p-1}{4} + \frac{p-1}{4} = \frac{3p-1}{2} = \frac{3N-2}{4}$. On the periodic even-$N$ Majumdar--Ghosh ring ($N = 2p \ge 6$, indices modulo~$N$), splitting every nearest-neighbor edge as $\frac{1}{2}+\frac{1}{2}$ across its two triangles gives $N$ uniform triangles $(\frac{1}{2},\frac{1}{2},\frac{1}{2})$ of total dual value $N\cdot\frac{3}{4} = \frac{3N}{4}$, matched identically by $|\Psi_{\mathrm{MG}}\rangle$ ($p + \frac{p}{4} + \frac{p}{4} = \frac{3p}{2} = \frac{3N}{4}$).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:qudit}: Qudit \texorpdfstring{$r$}{r}-Fermion Embedding and Exact Regimes}
+\label{sec:qudit-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qudit}]
+\textbf{Part (a).} Fix an orthonormal basis $\{|0\rangle, |1\rangle, \dots, |d-1\rangle\}$ of $\mathbb{C}^d$ and set $r := \min(d - 1, n - 1)$. For each $r$-element subset $S = \{i_1 < i_2 < \dots < i_r\} \subseteq \{1,\dots,n\}$, define the normalized $r$-color Slater determinant state in $(\mathbb{C}^d)^{\otimes n}$ by
+\begin{equation}
+  \label{eq:slater-def}
+  |e_S\rangle := \frac{1}{\sqrt{r!}} \sum_{\sigma \in S_r} \sgn(\sigma)\,\Bigl(\bigotimes_{a=1}^r |\sigma(a)\rangle_{i_a}\Bigr) \otimes |0\rangle^{\otimes (V \setminus S)}.
+\end{equation}
+Since distinct subsets $S \neq S'$ have disjoint computational-basis supports (differing in which sites carry color~$0$), $\{|e_S\rangle : |S|=r\}$ is an orthonormal set spanning a $\binom{n}{r}$-dimensional subspace $\mathcal{F}_r \subset (\mathbb{C}^d)^{\otimes n}$. Define the linear isometry $\iota_r : \bigwedge^r \mathbb{C}^n \to \mathcal{F}_r$ by $\iota_r(e_{i_1} \wedge \dots \wedge e_{i_r}) := |e_S\rangle$.
+
+Fix any single edge $e = \{u, v\}$ ($u < v$) and compare the action of $P^{\mathrm{anti}}_{uv} := \frac{1}{2}(\Id - \SWAP_{uv})$ on $|e_S\rangle$ with the additive compound derivation $d\Gamma_r(P_e)$ of the rank-$1$ edge Laplacian $P_e := \frac{1}{2}(e_u - e_v)(e_u - e_v)^\top$ on $e_S = e_{i_1} \wedge \dots \wedge e_{i_r}$:
+\begin{itemize}[leftmargin=*]
+  \item \emph{Case 1 ($u, v \notin S$):} Both sites $u, v$ carry color $|0\rangle$ in every term of~\eqref{eq:slater-def}, so $\SWAP_{uv}|e_S\rangle = |e_S\rangle$ and $P^{\mathrm{anti}}_{uv}|e_S\rangle = 0 = d\Gamma_r(P_e) e_S$.
+  \item \emph{Case 2 ($u, v \in S$):} Swapping sites $u$ and $v$ exchanges two distinct nonzero colors in every term of~\eqref{eq:slater-def}, which composes $\sigma \in S_r$ with a transposition and flips $\sgn(\sigma)$. Thus $\SWAP_{uv}|e_S\rangle = -|e_S\rangle$ and $P^{\mathrm{anti}}_{uv}|e_S\rangle = |e_S\rangle$. On $\bigwedge^r \mathbb{C}^n$, $P_e e_u = \frac{1}{2}(e_u - e_v)$ and $P_e e_v = \frac{1}{2}(e_v - e_u)$ while $P_e e_m = 0$ for $m \notin \{u,v\}$, so
+  \[
+    (P_e e_u) \wedge e_v + e_u \wedge (P_e e_v) = \frac{1}{2} e_u \wedge e_v + \frac{1}{2} e_u \wedge e_v = e_u \wedge e_v,
+  \]
+  giving $d\Gamma_r(P_e) e_S = e_S = \iota_r^{-1} P^{\mathrm{anti}}_{uv} \iota_r e_S$.
+  \item \emph{Case 3 ($u \in S, v \notin S$, and symmetrically $v \in S, u \notin S$):} Let $S' := (S \setminus \{u\}) \cup \{v\}$, sorted in increasing order. Moving $u$ to position $v$ across the $q := |\{x \in S : u < x < v\}|$ intervening elements of $S$ shifts its slot index by a $(q+1)$-cycle (a product of $q$ adjacent transpositions) of sign $(-1)^q$. In~\eqref{eq:slater-def}, $\SWAP_{uv}$ moves the color at site $u$ to site $v$ (placing $|0\rangle$ at $u$) while leaving the relative order of all other colors unchanged; re-indexing the sum over $\sigma \in S_r$ by the corresponding $(q+1)$-cycle multiplies $\sgn(\sigma)$ by $(-1)^q$, giving $\SWAP_{uv}|e_S\rangle = (-1)^q |e_{S'}\rangle$ and hence
+  \[
+    P^{\mathrm{anti}}_{uv} |e_S\rangle = \frac{1}{2}\bigl(|e_S\rangle - (-1)^q |e_{S'}\rangle\bigr).
+  \]
+  On $\bigwedge^r \mathbb{C}^n$, replacing $e_u$ by $P_e e_u = \frac{1}{2}(e_u - e_v)$ and moving $e_v$ past $q$ factors to its sorted position yields $d\Gamma_r(P_e) e_S = \frac{1}{2}(e_S - (-1)^q e_{S'})$, matching identically.
+\end{itemize}
+Because $A \mapsto d\Gamma_r(A)$ is linear, summing over $e \in E$ yields $\iota_r^* H_{\mathrm{swap}}^{(d)}(G, w) \iota_r = d\Gamma_r(\frac{1}{2}L(G, w))$ on $\bigwedge^r \mathbb{C}^n$. If $\{u_1, \dots, u_n\}$ is an orthonormal eigenbasis of $\frac{1}{2}L(G, w)$ with eigenvalues $\mu_1 \ge \dots \ge \mu_n$, then $\{u_{a_1} \wedge \dots \wedge u_{a_r} : 1 \le a_1 < \dots < a_r \le n\}$ is an orthonormal eigenbasis of $d\Gamma_r(\frac{1}{2}L(G,w))$ with exact eigenvalues $\sum_{s=1}^r \mu_{a_s}$ (cf.~\cite{Bhatia1997}); hence its largest eigenvalue on $\mathcal{F}_r$ equals $\sum_{a=1}^r \mu_a(\frac{1}{2}L(G, w))$, proving~\eqref{eq:kyfan-lb}.
+
+\textbf{Part (b).} By part~(a), it suffices to prove the matching upper bound $\lambda_{\max}(H_{\mathrm{swap}}^{(d)}(G, w)) \le \sum_{a=1}^{\min(d-1, n-1)} \mu_a(\frac{1}{2}L(G, w))$ in each of the three regimes. By Schur--Weyl duality~\cite{Sagan2001}, the action of the symmetric group $S_n$ on $(\mathbb{C}^d)^{\otimes n}$ decomposes into irreducible Specht modules $S^\lambda$ ($\lambda \vdash n$) with at most $d$ rows ($\ell(\lambda) \le d$), so
+\[
+  \lambda_{\max}\!\left(H_{\mathrm{swap}}^{(d)}(G, w)\right)
+  = \max_{\substack{\lambda \vdash n\\ \ell(\lambda) \le d}}
+    \lambda_{\max}\!\left(\frac{1}{2} L_{\mathrm{IP}}(G, w)\Big|_{S^\lambda}\right),
+\]
+where $L_{\mathrm{IP}}(G, w) := \sum_{e\in E} w_e (\Id - \tau_e)$ is the interchange-process Laplacian on $G$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item For $d = 2$ on $G = K_{1,k}$, equality holds for all $k \ge 1$ and all $w \in \mathbb{R}_{\ge 0}^k$ by Theorem~\ref{thm:weighted-star}(a).
+  \item Let $G = (V, E, w)$ be any finite weighted graph with $n = |V| \ge 2$ and write $S_1 := \sum_{e\in E} w_e = \Tr(\frac{1}{2}L(G, w)) = \sum_{a=1}^{n-1} \mu_a(\frac{1}{2}L(G, w))$. For $d \ge n$, $\min(d-1, n-1) = n-1$ and $\sum_{a=1}^{n-1} \mu_a(\frac{1}{2}L(G, w)) = S_1$, which trivially upper bounds $\sum_{e\in E} w_e P^{\mathrm{anti}}_e \preceq S_1 \Id$.
+
+  For $d = n - 1$ ($n \ge 3$), the condition $\ell(\lambda) \le n - 1$ excludes only the $1$-dimensional sign representation $\lambda = (1^n)$. Tensoring $S^\lambda$ with the sign representation maps $S^\lambda \mapsto S^{\lambda'}$ (where $\nu := \lambda' \neq (n)$ is a nontrivial irrep of $S_n$) and maps every transposition $\tau_e \mapsto -\tau_e$, yielding the exact spectral identity
+  \[
+    \frac{1}{2} L_{\mathrm{IP}}(G, w)\Big|_{S^\lambda}
+    = \sum_{e\in E} w_e \frac{\Id - \tau_e}{2}\Big|_{S^\lambda}
+    \cong \sum_{e\in E} w_e \frac{\Id + \tau_e}{2}\Big|_{S^\nu}
+    = S_1 \Id - \frac{1}{2} L_{\mathrm{IP}}(G, w)\Big|_{S^\nu}.
+  \]
+  By the Caputo--Liggett--Richthammer theorem~\cite{CLR2010} (resolving Aldous's spectral gap conjecture for every connected weighted graph; see also~\cite{Dieker2010}), every nontrivial irrep $\nu \neq (n)$ satisfies
+  \[
+    \lambda_{\min}\!\left(\frac{1}{2} L_{\mathrm{IP}}(G, w)\Big|_{S^\nu}\right)
+    \ge \lambda_{\min}\!\left(\frac{1}{2} L_{\mathrm{IP}}(G, w)\Big|_{S^{(n-1,1)}}\right)
+    = \mu_{n-1}\!\left(\frac{1}{2} L(G, w)\right).
+  \]
+  (If $G$ is disconnected after removing zero-weight edges, then $\mu_{n-1}(\frac{1}{2}L(G, w)) = 0$ and the bound $S_1 - 0 = S_1$ holds trivially.) Subtracting from $S_1 = \sum_{a=1}^{n-1} \mu_a(\frac{1}{2}L(G,w))$ yields
+  \[
+    \lambda_{\max}\!\left(\frac{1}{2} L_{\mathrm{IP}}(G, w)\Big|_{S^\lambda}\right)
+    \le S_1 - \mu_{n-1}\!\left(\frac{1}{2} L(G, w)\right)
+    = \sum_{a=1}^{n-2} \mu_a\!\left(\frac{1}{2} L(G, w)\right),
+  \]
+  proving equality in~\eqref{eq:kyfan-lb} for $d = n - 1$ on every weighted graph $G$.
+  \item For unit-weight stars $G = K_{1,k}$ ($n = k+1$, $w = \mathbf{1}_k$), $\sum_{j=1}^k \tau_{0j}$ is the Jucys--Murphy element $J_{k+1}$ of $S_{k+1}$ (placing the center at index $k+1$). By Young's branching rule~\cite{Sagan2001}, restricting $S^\lambda$ to the leaf subgroup $S_k$ decomposes $S^\lambda|_{S_k} = \bigoplus_{\lambda^- \lessdot \lambda} S^{\lambda^-}$, and on each summand $S^{\lambda^-}$ corresponding to removing a corner box $\square = (i, j) \in \lambda / \lambda^-$ (row $i$, column $j$), $J_{k+1}$ acts as the scalar content $c(\square) = j - i$. Because $\ell(\lambda) \le d$ and $|\lambda| = k+1$, every box $(i, j) \in \lambda$ satisfies $i \le \min(d, k+1)$ and $j \ge 1$, so $c(\square) \ge 1 - \min(d, k+1) = -\min(d-1, k)$. Hence
+  \[
+    \frac{1}{2} L_{\mathrm{IP}}(K_{1,k}, \mathbf{1}_k)\Big|_{S^{\lambda^-}}
+    = \frac{k - c(\square)}{2}\,\Id
+    \preceq \frac{k + \min(d-1, k)}{2}\,\Id.
+  \]
+  Since the eigenvalues of $\frac{1}{2}L(K_{1,k}, \mathbf{1}_k)$ are $\frac{k+1}{2}$ (multiplicity $1$), $\frac{1}{2}$ (multiplicity $k-1$), and $0$ (multiplicity $1$), the sum of the top $r = \min(d-1, k)$ eigenvalues equals $\frac{k+1}{2} + (r-1)\frac{1}{2} = \frac{k+r}{2}$, completing the proof. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Certified Tables, Spin-Cluster Benchmarks, and Specht-Module Audit}
+\label{sec:benchmarks}
+
+All analytical constants in Tables~\ref{tab:sandwich}--\ref{tab:dmm} are certified to $75$-digit rigor via \texttt{mpmath.iv} interval arithmetic (\path{src/hp_certify.py}), complementing the zero-float SymPy audit (\path{src/verify_zero_float.py}, \texttt{AST=(0,0,0)}). All spin-cluster benchmarks in Tables~\ref{tab:graphs}--\ref{tab:qudit} are fully specified below and reproducible from the manuscript alone as well as from \path{data/certificates.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $75$-dps interval enclosures for the weighted star secular root $\lambda^*(w)$ (Theorem~\ref{thm:weighted-star}(a)), the closed-form lower/upper algebraic sandwich~\eqref{eq:sandwich} (LB/UB, with relative bracket width $(\mathrm{UB}-\mathrm{LB})/\lambda^*$ in percent), and the two linear relaxations $\LP_{\mathrm{all\text{-}sub}}$ and $\LP_{\mathrm{star}}$ on six canonical weighted stars.}
+\label{tab:sandwich}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Weighted Star $K_{1,k}(w)$ & LB & Exact $\lambda^*$ & UB & Width & $\LP_{\mathrm{all\text{-}sub}}$ & $\LP_{\mathrm{star}}$ & $\LP_{\mathrm{star}}/\lambda^*$ \\
+\midrule
+$K_{1,2}\,(2, 1)$                     & 2.357584 & 2.366025 & 2.395644 & 1.61\% & 2.500 & 2.500 & $1.057\times$ \\
+$K_{1,3}\,(3, 2, 1)$                  & 4.200694 & 4.209416 & 4.265564 & 1.54\% & 4.500 & 5.000 & $1.188\times$ \\
+$K_{1,4}\,(5, 2, 1, 0.3)$             & 6.094903 & 6.120056 & 6.189110 & 1.54\% & 6.650 & 7.500 & $1.225\times$ \\
+$K_{1,5}\,(5, 1, 1, 1, 1)$            & 6.285233 & 6.311738 & 6.372281 & 1.38\% & 7.000 & 7.000 & $1.109\times$ \\
+$K_{1,5}\,(1, 1, 1, 0.01, 0.01)$      & 2.007526 & 2.007528 & 2.007534 & 0.0004\% & 2.010 & 3.000 & $1.494\times$ \\
+$K_{1,6}\,(10, 3, 2, 1, 0.5, 0.25)$   & 12.134212 & 12.183270 & 12.293370 & 1.31\% & 13.375 & 15.500 & $1.272\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $75$-dps convergence of the extremal star family $w = \bigl(1, \frac{2}{k-1}, \dots, \frac{2}{k-1}\bigr)$ ($k \ge 3$, $\LP_{\mathrm{all\text{-}sub}} = 2$) to the universal separation constant $4 - 2\sqrt{2} = 1.171572875\ldots$ (Theorem~\ref{thm:separation}(b)).}
+\label{tab:sep}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$k$ & Light weight $\alpha = \frac{2}{k-1}$ & Exact $\lambda^*(w)$ & $\LP_{\mathrm{all\text{-}sub}}$ & Ratio $\LP_{\mathrm{all\text{-}sub}}/\lambda^*$ \\
+\midrule
+3    & 1.000000 & 2.000000 & 2.000000 & 1.000000 \\
+4    & 0.666667 & 1.893150 & 2.000000 & 1.056440 \\
+5    & 0.500000 & 1.843070 & 2.000000 & 1.085146 \\
+10   & 0.222222 & 1.764841 & 2.000000 & 1.133246 \\
+50   & 0.040816 & 1.717384 & 2.000000 & 1.164562 \\
+1000 & 0.002002 & 1.707607 & 2.000000 & 1.171229 \\
+\midrule
+$\infty$ & $0^+$ & $1 + \frac{\sqrt{2}}{2} \approx 1.707107$ & 2.000000 & $4 - 2\sqrt{2} \approx 1.171573$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $75$-dps exactness on unweighted balanced double stars $D_{m,m}$ ($n = 2m + 2$ qubits, $2m + 1$ unit-weight edges, Theorem~\ref{thm:global-socp}(b)(iii)): $\OPT_{\QMC} = \SOCP_{\mathrm{star}} = \frac{m + 2 + \sqrt{m^2 + 2m}}{2}$ ($0\%$ gap) compared with $\LP_{\mathrm{all\text{-}sub}} = m + \frac{3}{2}$ and $\LP_{\mathrm{star}}$ ($\frac{5}{2}$ for $m=1$, $m+2$ for $m \ge 2$). At $m = 2$, $D_{2,2}$ realizes the exact ratio $\LP_{\mathrm{star}}/\OPT_{\QMC} = 4 - 2\sqrt{2} \approx 1.171573$ on an unweighted $6$-qubit tree.}
+\label{tab:dmm}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrccccc@{}}
+\toprule
+$m$ & Qubits $n$ & Exact $= \SOCP_{\mathrm{star}}$ & $\LP_{\mathrm{all\text{-}sub}}$ & $\LP_{\mathrm{star}}$ & $\LP_{\mathrm{all\text{-}sub}}/\OPT$ & $\LP_{\mathrm{star}}/\OPT$ \\
+\midrule
+1  & 4  & 2.366025 & 2.500 & 2.500 & $1.05662\times$ & $1.05662\times$ \\
+2  & 6  & 3.414214 & 3.500 & 4.000 & $1.02513\times$ & $1.17157\times$ \\
+3  & 8  & 4.436492 & 4.500 & 5.000 & $1.01431\times$ & $1.12702\times$ \\
+4  & 10 & 5.449490 & 5.500 & 6.000 & $1.00927\times$ & $1.10102\times$ \\
+5  & 12 & 6.458040 & 6.500 & 7.000 & $1.00650\times$ & $1.08392\times$ \\
+8  & 18 & 9.472136 & 9.500 & 10.000 & $1.00294\times$ & $1.05573\times$ \\
+12 & 26 & 13.480741 & 13.500 & 14.000 & $1.00143\times$ & $1.03852\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Microscopic model specifications for Table~\ref{tab:graphs}.}
+Every benchmark in Table~\ref{tab:graphs} evaluates $H_{\QMC}(G,w) = \sum_{\{u,v\}\in E} w_{uv} P^-_{uv}$ on $n$ qubits ($0$-indexed) via exact diagonalization (ED), dual Star-SOCP~\eqref{eq:anderson-dual} (with independently verified primal rotated-SOCP~\eqref{eq:rotated-socp} matching to $< 10^{-5}$ on every row), dual Star+Triangle-SOCP (Theorem~\ref{thm:global-socp}(c)), $\LP_{\mathrm{all\text{-}sub}}$, and $\LP_{\mathrm{star}}$:
+\begin{itemize}[leftmargin=*]
+  \item \emph{Paths and trees:} $P_4(w_1,w_2,w_3)$ has edges $\{(0,1,w_1),(1,2,w_2),(2,3,w_3)\}$; $P_6$ (unit) has $\{(i,i+1,1)\}_{i=0}^4$; $D_{2,2}(w_A,w_b,w_B)$ has leaves $(0,1),(0,2)$ of weight $w_A$, bridge $(0,3)$ of weight $w_b$, and leaves $(3,4),(3,5)$ of weight $w_B$; $D_{3,3}$ (unit) has hubs $0,4$ with $3$ unit leaves each and unit bridge $(0,4)$; $D_{1,3}$ (unbalanced, unit) has hub~$0$ with leaf $(0,1)$, hub~$2$ with leaves $(2,3),(2,4),(2,5)$, and bridge $(0,2)$.
+  \item \emph{Bipartite graphs and ladders:} $K_{2,3}$ has $A=\{0,1\}$, $B=\{2,3,4\}$ with unit weights or asymmetric weights $w_{02}=4, w_{03}=1, w_{04}=0.5, w_{12}=0.5, w_{13}=3, w_{14}=2$; $C_4$ is the $4$-cycle; the $2\times 3$ ladder has unit rungs $(0,3),(1,4),(2,5)$ and rails $(0,1),(1,2),(3,4),(4,5)$.
+  \item \emph{Frustrated graphs:} $K_3(3,2,1)$ has edges $\{(0,1,3),(1,2,2),(0,2,1)\}$; $K_4$ (unit) is the unit $4$-clique; $1\mathrm{D}$ $J_1$--$J_2$ ($N=6$, open boundaries) has nearest-neighbor edges $\{(i,i+1,1)\}_{i=0}^4$ and next-nearest-neighbor edges $\{(i,i+2,J_2)\}_{i=0}^3$ at the Majumdar--Ghosh point $J_2 = 0.50$~\cite{MG1969} and at $J_2 = 1.00$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact diagonalization ($\OPT_{\QMC}$) vs.\ primal--dual certified $\SOCP_{\mathrm{star}}$ (primal--dual gap $< 10^{-5}$ on every row), $\SOCP_{\mathrm{star}+\triangle}$ (combining exact analytical triangle splittings with numerical dual optimization; every feasible dual point is a sound upper bound, matching exact analytical $3.00000$ on $K_4$ and $4.00000$ on $N=6$ Majumdar--Ghosh by Theorem~\ref{thm:global-socp}(c)), $\LP_{\mathrm{all\text{-}sub}}$, and $\LP_{\mathrm{star}}$ across $16$ spin-cluster benchmarks.}
+\label{tab:graphs}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Graph $G(w)$ & Exact $\OPT$ & $\SOCP_{\mathrm{star}}$ & $\SOCP_{\mathrm{star}+\triangle}$ & $\LP_{\mathrm{all\text{-}sub}}$ & $\LP_{\mathrm{star}}$ & $\frac{\SOCP_{\mathrm{star}+\triangle}}{\OPT}$ & $\frac{\LP_{\mathrm{star}}}{\OPT}$ \\
+\midrule
+$P_4$ (unit)                    & 2.36603 & 2.36603 & 2.36603 & 2.50000 & 2.50000 & 1.0000 & 1.0566 \\
+$P_4\,(3, 2, 1)$                & 4.73205 & 4.73205 & 4.73205 & 5.00000 & 5.00000 & 1.0000 & 1.0566 \\
+$P_4\,(1, 3, 1)$                & 3.82288 & 3.82288 & 3.82288 & 4.00000 & 4.00000 & 1.0000 & 1.0463 \\
+$P_6$ (unit)                    & 3.74358 & 3.82288 & 3.82288 & 4.00000 & 4.00000 & 1.0212 & 1.0685 \\
+$D_{2,2}$ (unit)                & 3.41421 & 3.41421 & 3.41421 & 3.50000 & 4.00000 & 1.0000 & 1.1716 \\
+$D_{2,2}\,(2, 1.5, 1)$          & 5.12132 & 5.12132 & 5.12132 & 5.25000 & 6.00000 & 1.0000 & 1.1716 \\
+$D_{3,3}$ (unit)                & 4.43649 & 4.43649 & 4.43649 & 4.50000 & 5.00000 & 1.0000 & 1.1270 \\
+$D_{1,3}$ (unbal., unit)        & 3.34700 & 3.40126 & 3.40126 & 3.50000 & 3.50000 & 1.0162 & 1.0457 \\
+\midrule
+$K_{2,3}$ (unit)                & 4.00000 & 4.00000 & 4.00000 & 4.00000 & 4.00000 & 1.0000 & 1.0000 \\
+$K_{2,3}$ (asym.)               & 8.42515 & 8.45643 & 8.45643 & 9.00000 & 9.75000 & 1.0037 & 1.1572 \\
+$C_4$ (unit)                    & 3.00000 & 3.00000 & 3.00000 & 3.00000 & 3.00000 & 1.0000 & 1.0000 \\
+$2\times 3$ ladder (unit)       & 4.87939 & 4.98705 & 4.98705 & 5.00000 & 5.00000 & 1.0221 & 1.0247 \\
+\midrule
+$K_3\,(3, 2, 1)$                & 3.86603 & 4.50000 & 3.86603 & 4.50000 & 4.50000 & 1.0000 & 1.1640 \\
+$K_4$ (unit)                    & 3.00000 & 4.00000 & 3.00000 & 4.00000 & 4.00000 & 1.0000 & 1.3333 \\
+1D $J_1$--$J_2$ ($N=6$, $J_2=0.50$ MG) & 4.00000 & 4.73316 & 4.00000 & 5.00000 & 5.50000 & 1.0000 & 1.3750 \\
+1D $J_1$--$J_2$ ($N=6$, $J_2=1.00$)    & 4.95872 & 5.95390 & 5.12996 & 6.00000 & 6.00000 & 1.0345 & 1.2100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Qudit Quantum Max $d$-Cut ($d \in \{2,3,4\}$): exact ED vs.\ universal $r$-fermion Ky Fan Laplacian lower bound~\eqref{eq:kyfan-lb} (top), and exhaustive Specht-module audit of Conjecture~\ref{conj:hook-dom} across all $27$ non-one-dimensional irreps ($10$ genuinely conjectural non-hook irreps with $3 \le \ell(\lambda) \le k-1$) of $S_5, S_6, S_7$ over $240$ extreme log-uniform weight draws $w_j \sim \exp(\mathrm{Unif}[-4,4])$ (bottom), reporting both the worst excess across all non-1D irreps and the minimum strict margin $\sum_{a=1}^{\ell-1}\mu_a - \lambda_{\max}|_{S^\lambda}$ across all conjectural non-hook irreps.}
+\label{tab:qudit}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Graph $G(w)$ & $d$ & Exact $\lambda_{\max}$ & Ky Fan LB & Gap \\
+\midrule
+$K_{1,3}\,(3, 2, 1)$              & 2 & 4.209416 & 4.209416 & 0.000000 \\
+$K_{1,3}\,(3, 2, 1)$              & 3 & 5.402801 & 5.402801 & 0.000000 \\
+$K_{1,4}\,(5, 2, 1, 0.3)$         & 2 & 6.120056 & 6.120056 & 0.000000 \\
+$K_{1,4}\,(5, 2, 1, 0.3)$         & 3 & 7.509479 & 7.509479 & 0.000000 \\
+$K_{1,4}\,(4, 2.5, 1.3, 0.6)$     & 4 & 8.048145 & 8.048145 & 0.000000 \\
+$P_4$ (unit)                      & 3 & 2.707107 & 2.707107 & 0.000000 \\
+$C_4$ (unit)                      & 3 & 3.000000 & 3.000000 & 0.000000 \\
+$K_4$ (unit)                      & 3 & 4.000000 & 4.000000 & 0.000000 \\
+$K_{2,3}$ (unit)                  & 3 & 4.500000 & 4.000000 & +0.500000 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}rrrrrcc@{}}
+\toprule
+Group $S_n$ & $k$ & Non-1D Irreps & Conj.\ Non-Hook & Trials & Worst Excess (All) & Min Conj.\ Margin \\
+\midrule
+$S_5$ & 4 & 5  & 1 & 100 & $9.95\times 10^{-14}$ & $+1.33\times 10^{-5}$ \\
+$S_6$ & 5 & 9  & 3 & 80  & $5.68\times 10^{-14}$ & $+1.29\times 10^{-5}$ \\
+$S_7$ & 6 & 13 & 6 & 60  & $8.53\times 10^{-14}$ & $+1.66\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four quantitative takeaways emerge from Tables~\ref{tab:sandwich}--\ref{tab:qudit}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+  \item \emph{Tightness of the closed-form sandwich:} Across all six inhomogeneous weighted stars in Table~\ref{tab:sandwich}, the algebraic sandwich~\eqref{eq:sandwich} brackets $\lambda^*(w)$ to within $0.0004\%$--$1.61\%$ relative width (without solving any secular equation), whereas $\LP_{\mathrm{star}}$ overestimates by $5.7\%$--$49.4\%$ and $\LP_{\mathrm{all\text{-}sub}}$ by up to $10.9\%$.
+  \item \emph{Exactness and dramatic tightening on bipartite and tree clusters:} In Table~\ref{tab:graphs}, $\SOCP_{\mathrm{star}}$ hits exact $0\%$ gap on every weighted $P_4$, every balanced double star $D_{m,m}$, $C_4$, and $K_{2,3}$ (unit), while cutting the asymmetric $K_{2,3}$ gap from $15.72\%$ ($\LP_{\mathrm{star}}$) and $6.82\%$ ($\LP_{\mathrm{all\text{-}sub}}$) down to $0.37\%$ ($8.45643$ vs.\ exact $8.42515$).
+  \item \emph{Exact Majumdar--Ghosh closure:} On the frustrated $N=6$ $1\mathrm{D}$ $J_1$--$J_2$ chain at the Majumdar--Ghosh point $J_2 = 0.50$ ($\OPT_{\QMC} = 4.00000$), $\LP_{\mathrm{star}}$ yields $5.50000$ ($+37.5\%$) and $\SOCP_{\mathrm{star}}$ yields $4.73316$ ($+18.3\%$), whereas $\SOCP_{\mathrm{star}+\triangle}$ closes the gap completely to exact $4.00000$ ($0\%$, a special case of Theorem~\ref{thm:global-socp}(c) for all even-$N$ Majumdar--Ghosh chains~\cite{MG1969}).
+  \item \emph{Qudit Ky Fan exactness and non-star separation:} In Table~\ref{tab:qudit}, the $r$-fermion Ky Fan lower bound~\eqref{eq:kyfan-lb} is exact on every weighted star across $d \in \{2,3,4\}$ (including the conjectural intermediate $d=3, k=4$ instance $K_{1,4}(5,2,1,0.3)$ at $7.509479$) as well as on $P_4, C_4, K_4$ at $d=3$ (all proved exact by Theorem~\ref{thm:qudit}(b)(ii), since $d = n - 1 = 3$), while $K_{2,3}$ ($n=5, d=3 < n-1$) exhibits a strict $+0.500$ gap ($4.5$ vs.\ $4.0$, realized in the non-hook Specht module $S^{(2,2,1)}$). Across all $27$ non-one-dimensional Specht modules of $S_5, S_6, S_7$ over $240$ extreme weight draws, Conjecture~\ref{conj:hook-dom} holds to machine precision ($\le 9.95\times 10^{-14}$), with every one of the $10$ conjectural non-hook irreps staying strictly below the hook bound by at least $+1.29\times 10^{-5}$.
+\end{enumerate}
+
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+
+We have established a sharp conic and spectral theory of weighted star monogamy for Quantum Max-Cut and Quantum Max $d$-Cut, linking weighted star Laplacians, linear-size rotated-SOCP marginals, optimal Anderson star splittings, exact balanced double-star and Majumdar--Ghosh solvability, and $r$-fermion Ky Fan additive-compound bounds. Three open directions stand out:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+  \item \emph{Resolution of Conjecture~\ref{conj:hook-dom} for $3 \le d \le k-1$:} Proving $\lambda_{\min}(\frac{1}{2}L_{\mathrm{IP}}(K_{1,k}, w)|_{S^\nu}) \ge \sum_{a=d}^k \mu_a(\frac{1}{2}L(K_{1,k}, w))$ for all $\nu \vdash (k+1)$ with $\nu_1 \le d$ would complete the exact weighted-star theory for all qudit dimensions $d \ge 2$ and establish a sharp higher-rank refinement of Aldous's spectral gap theorem~\cite{CLR2010} and the Alon--Kozma spectral comparison order~\cite{AlonKozma2013} on star graphs. Under Conjecture~\ref{conj:hook-dom}, Ky Fan variational duality immediately yields an explicit polynomial-size SDP/SOCP description of the $d$-qudit weighted star marginal body $\mathcal{M}_{k,d}^\downarrow$.
+  \item \emph{Integration into rounding algorithms for weighted QMC:} Combining our linear-size rotated-SOCP star constraints~\eqref{eq:rotated-socp} with level-$1$ Pauli SDPs and $3$-qubit triangle SOCP constraints~\cite{HTPG2024} gives a scalable relaxation strictly stronger than both unweighted star bounds and exponential subset-star LPs; analyzing its worst-case rounding ratio under partially entangled matching algorithms~\cite{LeeParekh2024,ALMP2025} on heavily weighted graphs is a promising algorithmic direction.
+  \item \emph{Exact characterization of $\SOCP_{\mathrm{star}}$-exact trees:} Theorem~\ref{thm:global-socp}(b) proves exactness on all weighted stars, all weighted $P_4$, and all weighted balanced double stars $D_{m,m}(w_A, w_b, w_B)$, while Table~\ref{tab:graphs} reveals small strict gaps on $P_6$ ($2.12\%$) and unbalanced $D_{1,3}$ ($1.62\%$). Classifying all weighted trees for which optimal Anderson star splitting is exact remains open.
+\end{enumerate}
+
+\appendix
+\section{Summary of Machine-Checked Verification Artifacts}
+\label{app:verification}
+
+The open MIT verification suite,
+\begin{center}
+  \url{https://github.com/lluiseriksson/star-monogamy-socp-lean4},
+\end{center}
+provides four independent check layers:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Layer 1 (SymPy zero-float, \path{src/verify_zero_float.py}):} Enforces \texttt{AST=(0,0,0)} (zero floating-point literals, \texttt{float()}/\texttt{Float()} calls, or \texttt{.evalf()}/\texttt{.n()} calls) and certifies $10/10$ exact symbolic identities: $1$-magnon star Laplacian isomorphism and secular determinant ($k=1,2,3,4$); $k=2$ closed form and elliptic Pareto arc; algebraic sandwich uniformity and heavy-edge asymptotic match; Pareto frontier and rotated-SOCP witnesses ($k=2,3,4$); exact separation constants $4 - 2\sqrt{2}$ and $2$; balanced double-star $2\times 2$ singlet-block match for general symbolic $(m, w_A, w_b, w_B)$; $P_4$ and unweighted $D_{2,2}$ ratio $4 - 2\sqrt{2}$; $K_{a,b}$ Lieb--Mattis Casimir formula; $r$-fermion additive-compound Slater embedding ($n=4, d=4, r=1,2,3$); and unit-weight qudit Ky Fan sum plus rank-$1$ Schur-complement identity.
+  \item \textbf{Layer 2 ($75$-dps \texttt{mpmath.iv} + primal--dual SOCP + ED + Specht audit, \path{src/hp_certify.py}):} Certifies Tables~\ref{tab:sandwich}--\ref{tab:qudit} into \path{data/certificates.json}, including rigorous interval bisection of secular roots, primal--dual strong duality checks ($< 10^{-5}$ gap) on all $16$ spin clusters, and $240$ extreme log-uniform Specht-module trials across $S_5, S_6, S_7$ ($27$ non-1D irreps, $10$ conjectural non-hook irreps).
+  \item \textbf{Layer 3 (Lean~4.36.0 pure-\texttt{Init}, \path{lean/StarMonogamySocp/CoreAlgebra.lean}):} Machine-checks $37/37$ auxiliary universal integer and cleared-denominator algebraic theorems strictly within \texttt{['Quot.sound', 'propext']} (\texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{lake build --wfail}): finite-sum algebra ($9$ theorems); universal Lagrange identity, Cauchy--Schwarz, strict positive-definiteness of $I_k - \frac{1}{k+1}\mathbf{1}\mathbf{1}^\top$, and cleared-denominator Pareto frontier identity (\path{star_pareto_identity}); rotated-SOCP witness identities ($4$ theorems); $k=2$ secular quadratic, discriminant nonnegativity, and elliptic arc (\path{k2_elliptic_pareto}); weighted moment bound $S_3 \le w_{\max} S_2$, uniform sandwich discriminant, and exact algebraic core $(t-2)^2 = 2(t^2+4) - (t+2)^2$ for $4 - 2\sqrt{2}$; balanced double-star trace, determinant, and discriminant identities (\path{double_star_discriminant_match}); complete bipartite Casimir identity; and unit-weight qudit Ky Fan and sign-twist identities.
+  \item \textbf{Layer 4 (Regression suite, \path{tests/test_star_monogamy_socp.py}):} Runs $12/12$ \texttt{pytest -v -W error} checks including \texttt{-O --check} replays, $200$ random weighted star ED/sandwich tests, $100$ random Haar quantum state $\Phi_{\mathrm{star}} \le \frac{1}{2}$ tests, $50$ random Pareto rotated-SOCP checks, $150$ separation checks, $15$ random balanced double-star ED checks, $K_{a,b}$ exactness, $20$ random graph $r$-fermion Ky Fan checks, $d=n-1$ general weighted graph exactness checks, and LaTeX-vs-JSON table consistency.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AlonKozma2013}
+G.~Alon and G.~Kozma,
+``Comparing with octopi,''
+arXiv:1305.5122 (2013); see also G.~Alon, ``Spectral comparison on Specht modules and mixing of the interchange process,'' arXiv:2610.22151 (2026).
+
+\bibitem{Anderson1951}
+P.~W.~Anderson,
+``Limits on the energy of the antiferromagnetic ground state,''
+\emph{Phys.\ Rev.}\ \textbf{83}, 1260 (1951).
+
+\bibitem{AGM2020}
+A.~Anshu, D.~Gosset, and K.~Morenz,
+``Beyond product state approximations for a quantum analogue of Max Cut,''
+in \emph{Proc.\ 15th Conf.\ Theory of Quantum Computation, Communication and Cryptography (TQC 2020)}, LIPIcs \textbf{158}, 7:1--7:15 (2020); arXiv:2003.14394.
+
+\bibitem{ALMP2025}
+A.~Apte, E.~Lee, K.~Marwaha, O.~Parekh, and J.~Sud,
+``Improved algorithms for Quantum MaxCut via partially entangled matchings,''
+arXiv:2504.15276 (2025).
+
+\bibitem{Bhatia1997}
+R.~Bhatia,
+\emph{Matrix Analysis},
+Graduate Texts in Mathematics, Vol.~169, Springer, New York (1997).
+
+\bibitem{BoydVandenberghe2004}
+S.~Boyd and L.~Vandenberghe,
+\emph{Convex Optimization},
+Cambridge University Press, Cambridge (2004).
+
+\bibitem{CLR2010}
+P.~Caputo, T.~M.~Liggett, and T.~Richthammer,
+``Proof of Aldous' spectral gap conjecture,''
+\emph{J.\ Amer.\ Math.\ Soc.}\ \textbf{23}, 831--851 (2010); arXiv:0906.1238.
+
+\bibitem{Dieker2010}
+A.~B.~Dieker,
+``Interlacings for random walks on weighted graphs and the interchange process,''
+\emph{SIAM J.\ Discrete Math.}\ \textbf{24}, 191--206 (2010); arXiv:0906.1716.
+
+\bibitem{GP2019}
+S.~Gharibian and O.~Parekh,
+``Almost optimal classical approximation algorithms for a quantum generalization of Max-Cut,''
+in \emph{APPROX/RANDOM 2019}, LIPIcs \textbf{145}, 31:1--31:17 (2019); arXiv:1909.08846.
+
+\bibitem{HornJohnson2013}
+R.~A.~Horn and C.~R.~Johnson,
+\emph{Matrix Analysis}, 2nd ed.,
+Cambridge University Press, Cambridge (2013).
+
+\bibitem{HTPG2024}
+F.~Huber, K.~Thompson, O.~Parekh, and S.~Gharibian,
+``Second order cone relaxations for quantum Max Cut,''
+arXiv:2411.04120 (2024).
+
+\bibitem{JKKSW2026}
+Z.~Jorquera, A.~Kolla, S.~Kordonowy, J.~S.~Sandhu, and S.~Wayland,
+``Monogamy of entanglement bounds and improved approximation algorithms for qudit Hamiltonians,''
+\emph{Quantum} \textbf{10} (2026); arXiv:2410.15544.
+
+\bibitem{King2023}
+R.~King,
+``An improved approximation algorithm for Quantum Max-Cut on triangle-free graphs,''
+\emph{Quantum} \textbf{7}, 1180 (2023); arXiv:2209.02589.
+
+\bibitem{KSV2025}
+I.~Klep, T.~\v{S}trekelj, and J.~Vol\v{c}i\v{c},
+``Quantum Max $d$-Cut via qudit swap operators,''
+arXiv:2503.20942 (2025).
+
+\bibitem{LeeParekh2024}
+E.~Lee and O.~Parekh,
+``An improved Quantum Max Cut approximation via matching,''
+in \emph{Proc.\ 51st Int.\ Colloq.\ Automata, Languages, and Programming (ICALP 2024)}, LIPIcs \textbf{297}, 105:1--105:16 (2024); arXiv:2401.03616.
+
+\bibitem{LiebMattis1962}
+E.~Lieb and D.~Mattis,
+``Ordering energy levels of interacting spin systems,''
+\emph{J.\ Math.\ Phys.}\ \textbf{3}, 749--751 (1962).
+
+\bibitem{MG1969}
+C.~K.~Majumdar and D.~K.~Ghosh,
+``On next-nearest-neighbor interaction in linear chain.~I,''
+\emph{J.\ Math.\ Phys.}\ \textbf{10}, 1388--1398 (1969).
+
+\bibitem{PT2021}
+O.~Parekh and K.~Thompson,
+``Application of the level-$2$ quantum Lasserre hierarchy in quantum approximation algorithms,''
+in \emph{Proc.\ 48th Int.\ Colloq.\ Automata, Languages, and Programming (ICALP 2021)}, LIPIcs \textbf{198}, 102:1--102:20 (2021); arXiv:2105.05698.
+
+\bibitem{PT2022}
+O.~Parekh and K.~Thompson,
+``An optimal product-state approximation for $2$-local quantum Hamiltonians with positive terms,''
+arXiv:2206.08342 (2022).
+
+\bibitem{Sagan2001}
+B.~E.~Sagan,
+\emph{The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions}, 2nd ed.,
+Graduate Texts in Mathematics, Vol.~203, Springer, New York (2001).
+
+\bibitem{WCEHK2024}
+A.~Bene~Watts, A.~Chowdhury, A.~Epperly, J.~W.~Helton, and I.~Klep,
+``Relaxations and exact solutions to Quantum Max Cut via the algebraic structure of swap operators,''
+\emph{Quantum} \textbf{8}, 1352 (2024); arXiv:2307.15661.
+
+\bibitem{WJK2026}
+S.~Wayland, Z.~Jorquera, and A.~Kolla,
+``Classical algorithms for bipartite Quantum Max-Cut on dense expanders,''
+arXiv:2610.03670 (2026).
+
+\end{thebibliography}
+
+\end{document}

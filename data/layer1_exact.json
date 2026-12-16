@@ -1,0 +1,49 @@
+{
+  "ast_counts": [
+    0,
+    0,
+    0
+  ],
+  "check_10_qudit_unit_star_and_schur_complement": {
+    "status": "PASS",
+    "verified_k": "2,3,4"
+  },
+  "check_1_one_magnon_laplacian_and_secular": {
+    "status": "PASS",
+    "verified_k": "1,2,3,4"
+  },
+  "check_2_k2_closed_form_and_elliptic_arc": {
+    "k2_formula": "(w1 + w2 + sqrt(w1^2 - w1*w2 + w2^2))/2",
+    "status": "PASS"
+  },
+  "check_3_algebraic_sandwich_bounds": {
+    "heavy_edge_asymptotic": "M + (k - 1)/4 + O(1/M)",
+    "status": "PASS"
+  },
+  "check_4_pareto_and_rotated_socp_duality": {
+    "status": "PASS",
+    "verified_k": "2,3,4"
+  },
+  "check_5_separation_constants": {
+    "all_subset_sup": "4 - 2*sqrt(2)",
+    "naive_star_sup": "2",
+    "status": "PASS"
+  },
+  "check_6_balanced_double_star_exactness": {
+    "optimal_split": "wA / (wA + wB)",
+    "status": "PASS"
+  },
+  "check_7_p4_and_unweighted_double_star": {
+    "D22_LP_ratio": "4 - 2*sqrt(2)",
+    "D22_exact": "2 + sqrt(2)",
+    "status": "PASS"
+  },
+  "check_8_complete_bipartite_casimir": {
+    "K_ab_exact": "a*(b + 1)/2",
+    "status": "PASS"
+  },
+  "check_9_r_fermion_exterior_power_embedding": {
+    "status": "PASS",
+    "verified_n4_d4_r": "1,2,3"
+  }
+}
